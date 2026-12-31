@@ -10,6 +10,7 @@ export const GAME_TYPES = [
   'skyjo',
   'wikipedia-race',
   'sea-salt-paper',
+  'pompen-of-verzuipen',
 ] as const;
 
 export type GameType = (typeof GAME_TYPES)[number];

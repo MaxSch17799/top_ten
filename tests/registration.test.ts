@@ -9,7 +9,7 @@ import { DurableHarness, createRequest, roomRequest } from './support/durable-ha
 test('registrations cover every game once, with unique storage keys and legacy precedence', () => {
   assert.deepEqual(Object.keys(registrations).sort(), [...GAME_TYPES].sort());
   assert.equal(new Set(Object.values(registrations).map(r => r.storageKey)).size, GAME_TYPES.length);
-  assert.deepEqual(ROOM_PRECEDENCE, ['sea-salt-paper', 'wikipedia-race', 'skyjo', 'flip7', 'monopoly-deal', 'uno', 'wavelength', 'sounds-fishy', 'just-one', 'top10']);
+  assert.deepEqual(ROOM_PRECEDENCE, ['pompen-of-verzuipen', 'sea-salt-paper', 'wikipedia-race', 'skyjo', 'flip7', 'monopoly-deal', 'uno', 'wavelength', 'sounds-fishy', 'just-one', 'top10']);
   for (const id of GAME_TYPES) assert.doesNotThrow(() => registrations[id].preflight(undefined));
 });
 

@@ -22,6 +22,8 @@ const WikipediaRaceHome = lazy(() => import('../components/WikipediaRaceHome'));
 const WikipediaRaceGame = lazy(() => import('../components/WikipediaRaceGame'));
 const SeaSaltPaperHome = lazy(() => import('../components/SeaSaltPaperHome'));
 const SeaSaltPaperGame = lazy(() => import('../components/SeaSaltPaperGame'));
+const PompenHome = lazy(() => import('../components/PompenHome'));
+const PompenGame = lazy(() => import('../components/PompenGame'));
 
 interface GameRegistration {
   Home: ComponentType;
@@ -39,6 +41,7 @@ const listing = (id: GameType) => {
 
 /** Frontend components only. Existing eager/lazy boundaries and URL paths are retained. */
 export const gameComponents = {
+  'pompen-of-verzuipen': { ...listing('pompen-of-verzuipen'), Home: PompenHome, Room: PompenGame, hasDisplay: true, loading: 'Bailing out the boat…' },
   'sea-salt-paper': { ...listing('sea-salt-paper'), Home: SeaSaltPaperHome, Room: SeaSaltPaperGame, hasDisplay: true, loading: 'Unfolding your ocean…' },
   'wikipedia-race': { ...listing('wikipedia-race'), Home: WikipediaRaceHome, Room: WikipediaRaceGame, hasDisplay: false, loading: 'Finding your next connection…' },
   top10: { ...listing('top10'), Home: LandingView, Room: GameShell, hasDisplay: false, loading: 'Finding your game…' },

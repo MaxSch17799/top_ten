@@ -32,6 +32,7 @@ interface CreateGameFields {
 }
 
 type SettingsByGame = {
+  'pompen-of-verzuipen': import('../../shared/pompenOfVerzuipen').PompenSettings;
   'sea-salt-paper': import('../../shared/seaSaltPaper').SeaSettings;
   'just-one': import('../../shared/justOne').JustOneSettings;
   'sounds-fishy': import('../../shared/soundsFishy').FishySettings;

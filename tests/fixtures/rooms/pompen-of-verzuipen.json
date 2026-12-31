@@ -1,0 +1,853 @@
+{
+  "source": {
+    "synthetic": true,
+    "description": "Initial Pompen of verzuipen schema; one flip played and a private pick pending. Predates no pinned rollback baseline."
+  },
+  "now": 1798711200000,
+  "key": "pompen-of-verzuipen",
+  "gameType": "pompen-of-verzuipen",
+  "state": {
+    "gameId": "1234",
+    "version": 10,
+    "generation": 1,
+    "phase": "PLAY",
+    "settings": {
+      "turnSeconds": 0,
+      "revealSeconds": 6,
+      "autoNextRound": false
+    },
+    "players": {
+      "A": {
+        "playerId": "A",
+        "nickname": "Anna",
+        "role": "HOST",
+        "token": "fixture-pompen-anna",
+        "connected": false,
+        "disconnectedAt": 1798711200000,
+        "waiting": false
+      },
+      "B": {
+        "playerId": "B",
+        "nickname": "Ben",
+        "role": "PLAYER",
+        "token": "fixture-pompen-ben",
+        "connected": false,
+        "disconnectedAt": 1798711200000,
+        "waiting": false
+      },
+      "C": {
+        "playerId": "C",
+        "nickname": "Cleo",
+        "role": "PLAYER",
+        "token": "fixture-pompen-cleo",
+        "connected": false,
+        "disconnectedAt": 1798711200000,
+        "waiting": false
+      }
+    },
+    "order": [
+      "A",
+      "B",
+      "C"
+    ],
+    "displayToken": "fixture-pompen-display",
+    "dealt": [
+      [
+        5,
+        12,
+        16,
+        18,
+        21,
+        22,
+        31,
+        32,
+        33,
+        39,
+        47,
+        58
+      ],
+      [
+        2,
+        7,
+        9,
+        14,
+        15,
+        28,
+        36,
+        42,
+        43,
+        51,
+        59,
+        60
+      ],
+      [
+        3,
+        11,
+        19,
+        20,
+        24,
+        27,
+        34,
+        45,
+        48,
+        52,
+        54,
+        56
+      ]
+    ],
+    "hands": {
+      "A": [
+        12,
+        16,
+        18,
+        21,
+        22,
+        31,
+        32,
+        33,
+        39,
+        47,
+        58
+      ],
+      "B": [
+        7,
+        9,
+        14,
+        15,
+        28,
+        36,
+        42,
+        43,
+        51,
+        59,
+        60
+      ],
+      "C": [
+        11,
+        19,
+        20,
+        24,
+        27,
+        34,
+        45,
+        48,
+        52,
+        54,
+        56
+      ]
+    },
+    "water": {
+      "A": [
+        1
+      ],
+      "B": [],
+      "C": [
+        8
+      ]
+    },
+    "buoys": {
+      "A": 6,
+      "B": 4,
+      "C": 3
+    },
+    "startBuoys": {
+      "A": 6,
+      "B": 4,
+      "C": 4
+    },
+    "drownedAt": {},
+    "choices": {
+      "B": 7
+    },
+    "auto": {},
+    "tideDeck": [
+      11,
+      2,
+      4,
+      9,
+      2,
+      1,
+      3,
+      3,
+      12,
+      8,
+      4,
+      6,
+      7,
+      10,
+      5,
+      5,
+      12,
+      10,
+      7,
+      9
+    ],
+    "tides": [
+      6,
+      11
+    ],
+    "round": 1,
+    "turn": 2,
+    "lastTurn": {
+      "round": 1,
+      "turn": 1,
+      "tides": [
+        1,
+        8
+      ],
+      "plays": [
+        {
+          "playerId": "A",
+          "card": 5,
+          "auto": false
+        },
+        {
+          "playerId": "C",
+          "card": 3,
+          "auto": false
+        },
+        {
+          "playerId": "B",
+          "card": 2,
+          "auto": false
+        }
+      ],
+      "takes": [
+        {
+          "playerId": "A",
+          "water": 1
+        },
+        {
+          "playerId": "C",
+          "water": 8
+        }
+      ],
+      "lost": [
+        "C"
+      ],
+      "drowned": [],
+      "levels": {
+        "A": 1,
+        "B": 0,
+        "C": 8
+      },
+      "buoys": {
+        "A": 6,
+        "B": 4,
+        "C": 3
+      }
+    },
+    "results": [],
+    "totals": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    },
+    "winners": [],
+    "endedReason": null,
+    "deadline": null,
+    "advanceAt": null,
+    "paceAt": null,
+    "turnStartedAt": 1798711200000,
+    "pausedAt": 1798711200000,
+    "expiresAt": 1798797600000,
+    "processed": [
+      {
+        "id": "fixture-pompen-A-start-0-0",
+        "actor": "A"
+      },
+      {
+        "id": "fixture-pompen-A-choose-1-1",
+        "actor": "A"
+      },
+      {
+        "id": "fixture-pompen-B-choose-1-1",
+        "actor": "B"
+      },
+      {
+        "id": "fixture-pompen-C-choose-1-1",
+        "actor": "C"
+      },
+      {
+        "id": "fixture-pompen-A-continue-1-1",
+        "actor": "A"
+      },
+      {
+        "id": "fixture-pompen-B-choose-1-2",
+        "actor": "B"
+      },
+      {
+        "id": "fixture-pompen-A-pause-1-2",
+        "actor": "A"
+      }
+    ],
+    "rng": 4159508609
+  },
+  "actor": "A",
+  "token": "fixture-pompen-anna",
+  "command": {
+    "route": "action",
+    "body": {
+      "id": "fixture-pompen-resume",
+      "type": "resume",
+      "generation": 1,
+      "round": 1,
+      "turn": 2
+    }
+  },
+  "views": {
+    "A": {
+      "gameType": "pompen-of-verzuipen",
+      "gameId": "1234",
+      "version": 10,
+      "generation": 1,
+      "phase": "PLAY",
+      "paused": true,
+      "settings": {
+        "turnSeconds": 0,
+        "revealSeconds": 6,
+        "autoNextRound": false
+      },
+      "round": 1,
+      "totalRounds": 3,
+      "turn": 2,
+      "turnsInRound": 12,
+      "maxWater": 12,
+      "tides": [
+        6,
+        11
+      ],
+      "players": [
+        {
+          "playerId": "A",
+          "nickname": "Anna",
+          "role": "HOST",
+          "connected": false,
+          "waiting": false,
+          "level": 1,
+          "waterCards": 1,
+          "buoys": 6,
+          "startBuoys": 6,
+          "drowned": false,
+          "chosen": false,
+          "auto": false,
+          "total": 0
+        },
+        {
+          "playerId": "B",
+          "nickname": "Ben",
+          "role": "PLAYER",
+          "connected": false,
+          "waiting": false,
+          "level": 0,
+          "waterCards": 0,
+          "buoys": 4,
+          "startBuoys": 4,
+          "drowned": false,
+          "chosen": true,
+          "auto": false,
+          "total": 0
+        },
+        {
+          "playerId": "C",
+          "nickname": "Cleo",
+          "role": "PLAYER",
+          "connected": false,
+          "waiting": false,
+          "level": 8,
+          "waterCards": 1,
+          "buoys": 3,
+          "startBuoys": 4,
+          "drowned": false,
+          "chosen": false,
+          "auto": false,
+          "total": 0
+        }
+      ],
+      "yourHand": [
+        12,
+        16,
+        18,
+        21,
+        22,
+        31,
+        32,
+        33,
+        39,
+        47,
+        58
+      ],
+      "yourChoice": null,
+      "lastTurn": {
+        "round": 1,
+        "turn": 1,
+        "tides": [
+          1,
+          8
+        ],
+        "plays": [
+          {
+            "playerId": "A",
+            "card": 5,
+            "auto": false
+          },
+          {
+            "playerId": "C",
+            "card": 3,
+            "auto": false
+          },
+          {
+            "playerId": "B",
+            "card": 2,
+            "auto": false
+          }
+        ],
+        "takes": [
+          {
+            "playerId": "A",
+            "water": 1
+          },
+          {
+            "playerId": "C",
+            "water": 8
+          }
+        ],
+        "lost": [
+          "C"
+        ],
+        "drowned": [],
+        "levels": {
+          "A": 1,
+          "B": 0,
+          "C": 8
+        },
+        "buoys": {
+          "A": 6,
+          "B": 4,
+          "C": 3
+        }
+      },
+      "results": [],
+      "winners": [],
+      "endedReason": null,
+      "deadline": null,
+      "advanceAt": null,
+      "turnStartedAt": 1798711200000,
+      "serverNow": 1798711200000,
+      "yourPlayerId": "A",
+      "yourRole": "HOST",
+      "displayUrl": "/g/1234/display#token=fixture-pompen-display"
+    },
+    "B": {
+      "gameType": "pompen-of-verzuipen",
+      "gameId": "1234",
+      "version": 10,
+      "generation": 1,
+      "phase": "PLAY",
+      "paused": true,
+      "settings": {
+        "turnSeconds": 0,
+        "revealSeconds": 6,
+        "autoNextRound": false
+      },
+      "round": 1,
+      "totalRounds": 3,
+      "turn": 2,
+      "turnsInRound": 12,
+      "maxWater": 12,
+      "tides": [
+        6,
+        11
+      ],
+      "players": [
+        {
+          "playerId": "A",
+          "nickname": "Anna",
+          "role": "HOST",
+          "connected": false,
+          "waiting": false,
+          "level": 1,
+          "waterCards": 1,
+          "buoys": 6,
+          "startBuoys": 6,
+          "drowned": false,
+          "chosen": false,
+          "auto": false,
+          "total": 0
+        },
+        {
+          "playerId": "B",
+          "nickname": "Ben",
+          "role": "PLAYER",
+          "connected": false,
+          "waiting": false,
+          "level": 0,
+          "waterCards": 0,
+          "buoys": 4,
+          "startBuoys": 4,
+          "drowned": false,
+          "chosen": true,
+          "auto": false,
+          "total": 0
+        },
+        {
+          "playerId": "C",
+          "nickname": "Cleo",
+          "role": "PLAYER",
+          "connected": false,
+          "waiting": false,
+          "level": 8,
+          "waterCards": 1,
+          "buoys": 3,
+          "startBuoys": 4,
+          "drowned": false,
+          "chosen": false,
+          "auto": false,
+          "total": 0
+        }
+      ],
+      "yourHand": [
+        7,
+        9,
+        14,
+        15,
+        28,
+        36,
+        42,
+        43,
+        51,
+        59,
+        60
+      ],
+      "yourChoice": 7,
+      "lastTurn": {
+        "round": 1,
+        "turn": 1,
+        "tides": [
+          1,
+          8
+        ],
+        "plays": [
+          {
+            "playerId": "A",
+            "card": 5,
+            "auto": false
+          },
+          {
+            "playerId": "C",
+            "card": 3,
+            "auto": false
+          },
+          {
+            "playerId": "B",
+            "card": 2,
+            "auto": false
+          }
+        ],
+        "takes": [
+          {
+            "playerId": "A",
+            "water": 1
+          },
+          {
+            "playerId": "C",
+            "water": 8
+          }
+        ],
+        "lost": [
+          "C"
+        ],
+        "drowned": [],
+        "levels": {
+          "A": 1,
+          "B": 0,
+          "C": 8
+        },
+        "buoys": {
+          "A": 6,
+          "B": 4,
+          "C": 3
+        }
+      },
+      "results": [],
+      "winners": [],
+      "endedReason": null,
+      "deadline": null,
+      "advanceAt": null,
+      "turnStartedAt": 1798711200000,
+      "serverNow": 1798711200000,
+      "yourPlayerId": "B",
+      "yourRole": "PLAYER"
+    },
+    "C": {
+      "gameType": "pompen-of-verzuipen",
+      "gameId": "1234",
+      "version": 10,
+      "generation": 1,
+      "phase": "PLAY",
+      "paused": true,
+      "settings": {
+        "turnSeconds": 0,
+        "revealSeconds": 6,
+        "autoNextRound": false
+      },
+      "round": 1,
+      "totalRounds": 3,
+      "turn": 2,
+      "turnsInRound": 12,
+      "maxWater": 12,
+      "tides": [
+        6,
+        11
+      ],
+      "players": [
+        {
+          "playerId": "A",
+          "nickname": "Anna",
+          "role": "HOST",
+          "connected": false,
+          "waiting": false,
+          "level": 1,
+          "waterCards": 1,
+          "buoys": 6,
+          "startBuoys": 6,
+          "drowned": false,
+          "chosen": false,
+          "auto": false,
+          "total": 0
+        },
+        {
+          "playerId": "B",
+          "nickname": "Ben",
+          "role": "PLAYER",
+          "connected": false,
+          "waiting": false,
+          "level": 0,
+          "waterCards": 0,
+          "buoys": 4,
+          "startBuoys": 4,
+          "drowned": false,
+          "chosen": true,
+          "auto": false,
+          "total": 0
+        },
+        {
+          "playerId": "C",
+          "nickname": "Cleo",
+          "role": "PLAYER",
+          "connected": false,
+          "waiting": false,
+          "level": 8,
+          "waterCards": 1,
+          "buoys": 3,
+          "startBuoys": 4,
+          "drowned": false,
+          "chosen": false,
+          "auto": false,
+          "total": 0
+        }
+      ],
+      "yourHand": [
+        11,
+        19,
+        20,
+        24,
+        27,
+        34,
+        45,
+        48,
+        52,
+        54,
+        56
+      ],
+      "yourChoice": null,
+      "lastTurn": {
+        "round": 1,
+        "turn": 1,
+        "tides": [
+          1,
+          8
+        ],
+        "plays": [
+          {
+            "playerId": "A",
+            "card": 5,
+            "auto": false
+          },
+          {
+            "playerId": "C",
+            "card": 3,
+            "auto": false
+          },
+          {
+            "playerId": "B",
+            "card": 2,
+            "auto": false
+          }
+        ],
+        "takes": [
+          {
+            "playerId": "A",
+            "water": 1
+          },
+          {
+            "playerId": "C",
+            "water": 8
+          }
+        ],
+        "lost": [
+          "C"
+        ],
+        "drowned": [],
+        "levels": {
+          "A": 1,
+          "B": 0,
+          "C": 8
+        },
+        "buoys": {
+          "A": 6,
+          "B": 4,
+          "C": 3
+        }
+      },
+      "results": [],
+      "winners": [],
+      "endedReason": null,
+      "deadline": null,
+      "advanceAt": null,
+      "turnStartedAt": 1798711200000,
+      "serverNow": 1798711200000,
+      "yourPlayerId": "C",
+      "yourRole": "PLAYER"
+    },
+    "$display": {
+      "gameType": "pompen-of-verzuipen",
+      "gameId": "1234",
+      "version": 10,
+      "generation": 1,
+      "phase": "PLAY",
+      "paused": true,
+      "settings": {
+        "turnSeconds": 0,
+        "revealSeconds": 6,
+        "autoNextRound": false
+      },
+      "round": 1,
+      "totalRounds": 3,
+      "turn": 2,
+      "turnsInRound": 12,
+      "maxWater": 12,
+      "tides": [
+        6,
+        11
+      ],
+      "players": [
+        {
+          "playerId": "A",
+          "nickname": "Anna",
+          "role": "HOST",
+          "connected": false,
+          "waiting": false,
+          "level": 1,
+          "waterCards": 1,
+          "buoys": 6,
+          "startBuoys": 6,
+          "drowned": false,
+          "chosen": false,
+          "auto": false,
+          "total": 0
+        },
+        {
+          "playerId": "B",
+          "nickname": "Ben",
+          "role": "PLAYER",
+          "connected": false,
+          "waiting": false,
+          "level": 0,
+          "waterCards": 0,
+          "buoys": 4,
+          "startBuoys": 4,
+          "drowned": false,
+          "chosen": true,
+          "auto": false,
+          "total": 0
+        },
+        {
+          "playerId": "C",
+          "nickname": "Cleo",
+          "role": "PLAYER",
+          "connected": false,
+          "waiting": false,
+          "level": 8,
+          "waterCards": 1,
+          "buoys": 3,
+          "startBuoys": 4,
+          "drowned": false,
+          "chosen": false,
+          "auto": false,
+          "total": 0
+        }
+      ],
+      "yourHand": [],
+      "yourChoice": null,
+      "lastTurn": {
+        "round": 1,
+        "turn": 1,
+        "tides": [
+          1,
+          8
+        ],
+        "plays": [
+          {
+            "playerId": "A",
+            "card": 5,
+            "auto": false
+          },
+          {
+            "playerId": "C",
+            "card": 3,
+            "auto": false
+          },
+          {
+            "playerId": "B",
+            "card": 2,
+            "auto": false
+          }
+        ],
+        "takes": [
+          {
+            "playerId": "A",
+            "water": 1
+          },
+          {
+            "playerId": "C",
+            "water": 8
+          }
+        ],
+        "lost": [
+          "C"
+        ],
+        "drowned": [],
+        "levels": {
+          "A": 1,
+          "B": 0,
+          "C": 8
+        },
+        "buoys": {
+          "A": 6,
+          "B": 4,
+          "C": 3
+        }
+      },
+      "results": [],
+      "winners": [],
+      "endedReason": null,
+      "deadline": null,
+      "advanceAt": null,
+      "turnStartedAt": 1798711200000,
+      "serverNow": 1798711200000,
+      "yourPlayerId": null,
+      "yourRole": "DISPLAY"
+    }
+  }
+}

@@ -13,6 +13,11 @@ interface GameListing {
 /** Homepage order and presentation; identifiers come from the shared contract. */
 export const games = [
   {
+    id: 'pompen-of-verzuipen', title: 'Pompen of verzuipen', mark: '⚓\uFE0E',
+    description: 'The water is rising. Play your weather cards well and keep your lifebuoys dry.',
+    players: '3–6 players · phones or TV', kind: 'Stay afloat', path: '/pompen-of-verzuipen',
+  },
+  {
     id: 'sea-salt-paper', title: 'Sea Salt & Paper', mark: '≈',
     description: 'A pocket ocean. A clever collection. Know when to stop, or give fate one last chance.',
     players: '2–4 players · phones or TV', kind: 'Collect & take a chance', path: '/sea-salt-paper',

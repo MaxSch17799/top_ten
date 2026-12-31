@@ -1,0 +1,263 @@
+/* Pompen of verzuipen: a night at sea. Everything is scoped to .pv. */
+.pv {
+  --pv-night: #081a2c;
+  --pv-deep: #0f2c47;
+  --pv-foam: #eef8f8;
+  --pv-muted: #a9c9d6;
+  --pv-paper: #fff8e7;
+  --pv-ink: #10283a;
+  --pv-sun: #ffd166;
+  --pv-buoy: #e8492f;
+  --pv-ring: #fff8e7;
+  --pv-line: rgba(255, 255, 255, 0.16);
+  font-family: 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--pv-foam);
+  color-scheme: dark;
+  background: radial-gradient(ellipse at 50% -10%, #2b5d7e 0, transparent 55%), linear-gradient(180deg, var(--pv-night), var(--pv-deep) 55%, #0b3b4b);
+  line-height: 1.4;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.room-chat ~ div > .pv { min-height: calc(100dvh - 59px); }
+.pv *, .pv *::before, .pv *::after { box-sizing: border-box; }
+.pv h1, .pv h2, .pv p { margin: 0; }
+.pv h1 { font-size: clamp(1.7rem, 8vw, 2.6rem); line-height: 1.1; font-weight: 800; }
+.pv h2 { font-size: 1.35rem; line-height: 1.2; }
+.pv a { color: var(--pv-foam); }
+
+.pv button, .pv input, .pv select { font: inherit; letter-spacing: normal; text-transform: none; }
+.pv button { min-height: 44px; padding: 8px 14px; border: 2px solid var(--pv-line); border-radius: 12px; background: transparent; color: var(--pv-foam); font-size: 1rem; cursor: pointer; touch-action: manipulation; }
+.pv button:disabled { opacity: 0.45; cursor: default; }
+.pv button:focus-visible, .pv a:focus-visible, .pv summary:focus-visible, .pv input:focus-visible, .pv select:focus-visible { outline: 3px solid #b1d4ff; outline-offset: 2px; }
+.pv .pv-primary { min-height: 52px; border: 0; background: var(--pv-sun); color: var(--pv-ink); font-weight: 800; font-size: 1.05rem; }
+.pv .pv-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 12px; text-decoration: none; }
+.pv input, .pv select { width: 100%; min-height: 46px; padding: 8px 12px; border: 0; border-radius: 10px; background: var(--pv-paper); color: var(--pv-ink); font-size: 16px; text-align: center; }
+.pv input[type='checkbox'] { width: 22px; height: 22px; min-height: 0; accent-color: var(--pv-sun); flex: none; }
+
+.pv-eyebrow { color: var(--pv-sun); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.pv-fine { color: var(--pv-muted); font-size: 0.85rem; }
+.pv-error { color: #ffd0c7; }
+.pv-panel { width: 100%; padding: 10px 12px; border: 1px solid var(--pv-line); border-radius: 16px; background: rgba(255, 255, 255, 0.06); text-align: left; }
+.pv-panel > summary { min-height: 30px; cursor: pointer; font-weight: 700; }
+.pv-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
+.pv-panel > .pv-buttons { margin-top: 10px; }
+
+/* Home, join and loading screens */
+.pv-entry { display: flex; justify-content: center; align-items: flex-start; padding: 16px 12px 32px; }
+.pv-welcome { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 440px; padding: 16px; text-align: center; }
+.pv-welcome > a:first-child { align-self: flex-start; }
+.pv-welcome form { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.pv label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--pv-muted); }
+.pv-welcome .pv-join { flex-direction: row; align-items: flex-end; }
+.pv-join label { flex: 1; }
+.pv-tagline { font-size: 1.1rem; color: var(--pv-muted); }
+.pv-hero { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.pv-hero .pv-card { width: 52px; height: 72px; }
+.pv-hero .pv-weather-card:first-child { transform: rotate(-8deg); }
+.pv-hero .pv-tank { width: 92px; height: 84px; }
+
+/* Table header */
+.pv-game { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 max(10px, calc((100% - 640px) / 2)); }
+.pv-game > * { max-width: 100%; }
+.pv-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 8px 0 0; }
+.pv-brand { min-width: 0; font-weight: 800; font-size: 0.95rem; line-height: 1.15; }
+.pv-brand i { color: var(--pv-sun); }
+.pv-brand small, .pv-progress small { display: block; color: var(--pv-muted); font-size: 0.72rem; font-weight: 400; }
+.pv-progress { text-align: center; font-size: 0.85rem; white-space: nowrap; }
+.pv-header-tools { display: flex; gap: 6px; flex: none; }
+.pv .pv-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--pv-line); border-radius: 12px; font-size: 1.1rem; text-decoration: none; }
+.pv-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 8px 12px; border-radius: 12px; background: rgba(255, 209, 102, 0.14); text-align: center; font-size: 0.9rem; }
+.pv-waiting { color: var(--pv-muted); text-align: center; }
+.pv-countdown { display: inline-block; padding: 4px 12px; border-radius: 99px; background: rgba(0, 0, 0, 0.3); color: var(--pv-sun); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Cards and boats */
+.pv-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; flex: none; width: 46px; height: 64px; overflow: hidden; border-radius: 9px; background: var(--pv-paper); color: var(--pv-ink); box-shadow: inset 0 0 0 1px rgba(16, 40, 58, 0.25); }
+.pv-weather-card { padding: 2px 2px 3px; }
+.pv-weather-card[data-band='0'] { background: #fff0b8; }
+.pv-weather-card[data-band='2'] { background: #e2ebf2; }
+.pv-weather-card[data-band='3'] { background: #cbdcea; }
+.pv-weather-card[data-band='4'] { background: #c2c6e2; }
+.pv-card-buoys { display: flex; justify-content: center; height: 14px; }
+.pv-weather-card strong { font-size: 1.25rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.pv-weather { width: 58%; max-width: 26px; height: auto; aspect-ratio: 1; }
+.pv-water-card { justify-content: center; background: #d8eef7; }
+.pv-water-fill { position: absolute; inset: auto 0 0; background: linear-gradient(#5cb6da, #2b7ea8); }
+.pv-water-fill::before { content: ''; position: absolute; left: 0; right: 0; top: -5px; height: 6px; background: radial-gradient(circle at 6px 8px, #5cb6da 7px, transparent 7.5px) repeat-x; background-size: 12px 6px; }
+.pv-water-card strong { position: relative; font-size: 1.6rem; line-height: 1; text-shadow: 0 1px 0 #fff, 0 0 8px #fff; }
+.pv-water-card small { position: relative; text-shadow: 0 0 4px #fff, 0 0 4px #fff; font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.pv-buoy { flex: none; vertical-align: middle; }
+.pv-buoy.is-spent { filter: grayscale(1); opacity: 0.45; }
+
+.pv-tank { --boat: 36px; --sink: 9px; position: relative; display: block; width: 100%; max-width: 92px; height: 58px; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.28); border-radius: 10px 10px 18px 18px; background: #0a2036; }
+.pv-tank-water { position: absolute; inset: auto 0 0; height: var(--fill); background: linear-gradient(#3fa7d1, #1a6387); transition: height 0.8s cubic-bezier(0.3, 1.2, 0.5, 1); }
+/* The hull rides the waterline but never leaves the tank, whatever size the tank is. */
+.pv-boat { position: absolute; left: 50%; width: var(--boat); margin-left: calc(var(--boat) / -2); bottom: clamp(1px, calc(var(--fill) - var(--sink)), calc(100% - var(--boat) * 0.72)); transition: bottom 0.8s cubic-bezier(0.3, 1.2, 0.5, 1); animation: pv-bob 2.8s ease-in-out infinite; }
+.pv-tank b { position: absolute; right: 6px; bottom: 2px; font-size: 1.15rem; text-shadow: 0 1px 3px #000a; }
+.pv-tank.is-drowned .pv-boat { bottom: 4%; animation: none; transform: rotate(142deg); opacity: 0.6; }
+.pv-tank.is-drowned b { color: #ffb4a6; }
+
+.pv-tides { display: flex; justify-content: center; gap: 28px; width: 100%; }
+.pv-tides > div { display: flex; flex-direction: column; align-items: center; gap: 4px; animation: pv-deal 0.45s ease-out both; }
+.pv-tides .pv-water-card { width: 62px; height: 80px; }
+.pv-tides small { color: var(--pv-muted); font-size: 0.75rem; }
+.pv-tides small b { color: var(--pv-sun); }
+
+.pv-crew { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.pv-crew[data-count='4'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pv-crew li { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; padding: 5px 4px; border: 2px solid transparent; border-radius: 14px; background: rgba(255, 255, 255, 0.07); text-align: center; }
+.pv-crew li.is-you { border-color: var(--pv-sun); }
+.pv-crew li.is-ready { background: rgba(110, 220, 160, 0.2); }
+.pv-crew li.is-drowned { background: rgba(232, 73, 47, 0.18); }
+.pv-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.88rem; }
+.pv-name small { color: var(--pv-muted); font-weight: 400; }
+.pv-crew-row { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.85rem; white-space: nowrap; }
+.pv-crew-buoys { display: inline-flex; align-items: center; gap: 3px; font-weight: 800; animation: pv-pop 0.5s ease-out; }
+.pv-crew-total { padding-left: 8px; border-left: 1px solid var(--pv-line); color: var(--pv-muted); }
+.pv-status { color: var(--pv-muted); font-size: 0.72rem; white-space: nowrap; }
+
+/* Your hand */
+.pv-hand { position: sticky; bottom: 0; z-index: 5; width: calc(100% + 20px); max-width: none !important; margin-top: auto; padding: 8px 10px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--pv-line); border-radius: 16px 16px 0 0; background: rgba(7, 21, 36, 0.96); text-align: center; }
+.pv-prompt { margin-bottom: 8px !important; font-weight: 700; font-size: 0.95rem; }
+.pv-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; max-width: 420px; margin: 0 auto; padding-top: 5px; }
+.pv-cards[data-count='10'] { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 350px; }
+.pv .pv-pick { display: block; width: 100%; min-height: 0; height: 68px; padding: 0; border: 0; border-radius: 9px; transition: transform 0.14s; }
+.pv .pv-pick:disabled { opacity: 0.55; }
+.pv .pv-pick .pv-card { width: 100%; height: 100%; }
+.pv .pv-pick.is-picked { transform: translateY(-5px); box-shadow: 0 0 0 3px var(--pv-sun), 0 8px 14px #0008; }
+.pv .pv-pick.is-picked:disabled { opacity: 1; }
+.pv .pv-play { width: 100%; max-width: 420px; margin-top: 8px; }
+.pv-hand-note { margin-top: 6px !important; }
+
+/* The flip */
+.pv-reveal { width: 100%; }
+.pv-verdict { margin: 0 0 8px; padding: 0; list-style: none; color: var(--pv-sun); font-weight: 700; text-align: center; }
+.pv-reveal ol { display: flex; flex-direction: column; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.pv-reveal ol li { display: grid; grid-template-columns: 46px minmax(0, 1fr) 46px; align-items: center; gap: 10px; padding: 4px 8px; border-radius: 14px; background: rgba(255, 255, 255, 0.07); animation: pv-flip 0.45s ease-out both; animation-delay: var(--delay); }
+.pv-reveal ol li.is-hit { background: rgba(232, 73, 47, 0.24); }
+.pv-reveal ol li.is-drowned { background: rgba(232, 73, 47, 0.45); }
+.pv-reveal .pv-card { width: 44px; height: 56px; }
+.pv-reveal .pv-weather-card strong { font-size: 1.05rem; }
+.pv-reveal .pv-weather { width: 18px; }
+.pv-reveal-who { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+.pv-reveal-who strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv-reveal-who small { color: var(--pv-muted); }
+.pv-outcome { display: inline-flex; align-items: center; gap: 4px; font-size: 0.85rem; color: var(--pv-muted); }
+.pv-reveal ol li.is-hit .pv-outcome, .pv-reveal ol li.is-drowned .pv-outcome { color: #fff; font-weight: 800; }
+.pv-reveal-none { text-align: center; color: var(--pv-muted); }
+.pv-continue { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; width: 100%; text-align: center; }
+.pv-continue .pv-fine { width: 100%; }
+.pv-continue .pv-primary { flex: 1; max-width: 280px; }
+
+/* Lobby */
+.pv-lobby { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; text-align: center; }
+.pv-roster { width: 100%; margin: 0; padding: 0; list-style: none; }
+.pv-roster li { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 10px; margin-bottom: 5px; border-radius: 14px; background: rgba(255, 255, 255, 0.07); text-align: left; }
+.pv-roster strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv-roster small { color: var(--pv-muted); }
+.pv-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #7a8b99; }
+.pv-dot.is-online { background: #6edca0; }
+.pv-seat-tools { display: flex; gap: 4px; flex: none; }
+.pv .pv-seat-tools button { width: 40px; min-height: 40px; padding: 0; }
+.pv-seat-gap { width: 40px; }
+.pv-qr { margin: 0; text-align: center; }
+.pv-qr img { display: block; width: min(260px, 60vw); border-radius: 14px; }
+.pv-qr figcaption { margin-top: 6px; font-size: 1.3rem; }
+
+/* Host tools, results */
+.pv-settings { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.pv .pv-settings .pv-check { flex-direction: row; align-items: center; gap: 10px; min-height: 44px; }
+.pv-confirm { margin-top: 10px; padding: 10px; border: 2px solid var(--pv-sun); border-radius: 12px; }
+.pv-confirm p { margin-bottom: 8px; }
+.pv-waiting-list p { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+.pv-unstick { display: flex; flex-direction: column; gap: 8px; }
+.pv-unstick > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.pv-results { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; text-align: center; }
+.pv-scores { width: 100%; margin: 0; padding: 0; list-style: none; }
+.pv-scores li { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; padding: 8px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.07); text-align: left; animation: pv-deal 0.4s ease-out both; }
+.pv-scores li.is-winner { background: var(--pv-sun); color: var(--pv-ink); }
+.pv-scores li.is-winner small { color: var(--pv-ink); }
+.pv-rank { flex: none; width: 1.4em; font-weight: 800; }
+.pv-score-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pv-score-name strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv-score-name small { color: var(--pv-muted); }
+.pv-score-round { font-weight: 700; }
+.pv-scores b { min-width: 2.2em; font-size: 1.4rem; text-align: right; }
+.pv-rules ol { padding-left: 1.3em; }
+.pv-rules p, .pv-rules ol { margin: 8px 0 !important; }
+.pv .invite-card { background: var(--pv-deep); border-color: var(--pv-sun); }
+.pv .invite-card input { font-size: 13px; }
+
+/* Shared screen: read from across the room */
+.pv-display { padding: 0 24px 16px; font-size: clamp(16px, 1.35vw, 26px); }
+.pv-display .pv-brand { font-size: 1.5em; }
+.pv-display .pv-progress { font-size: 1.15em; }
+.pv-display .pv-brand small, .pv-display .pv-progress small { font-size: 0.75em; }
+.pv-display .pv-tides { gap: 4vw; }
+.pv-display .pv-tides .pv-water-card { width: 9vw; max-width: 170px; min-width: 90px; height: 11.5vw; max-height: 220px; min-height: 116px; }
+.pv-display .pv-water-card strong { font-size: 2.4em; }
+.pv-display .pv-tides small { font-size: 0.9em; }
+.pv-display .pv-crew { display: flex; justify-content: center; align-items: stretch; gap: 14px; }
+.pv-display .pv-crew li { flex: 1 1 0; max-width: 240px; padding: 10px; }
+.pv-display .pv-tank { --boat: 72px; --sink: 18px; max-width: 180px; height: min(24vh, 220px); }
+.pv-display .pv-tank b { font-size: 2.2em; }
+.pv-display .pv-name { font-size: 1.2em; }
+.pv-display .pv-crew-row { font-size: 1.1em; }
+.pv-display .pv-status { font-size: 0.85em; }
+.pv-display .pv-reveal ol { flex-direction: row; justify-content: center; }
+.pv-display .pv-reveal ol li { display: flex; flex-direction: column; flex: 1 1 0; max-width: 220px; gap: 6px; padding: 10px; }
+.pv-display .pv-reveal .pv-card { width: 72px; height: 96px; }
+.pv-display .pv-reveal .pv-weather-card strong { font-size: 1.9rem; }
+.pv-display .pv-reveal .pv-weather { width: 34px; max-width: 34px; }
+.pv-display .pv-reveal-who { align-items: center; max-width: 100%; text-align: center; }
+.pv-display .pv-reveal-none { display: flex; align-items: center; height: 96px; }
+.pv-display .pv-results { max-width: 760px; }
+.pv-display .pv-lobby { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 40px; padding-top: 4vh; }
+.pv-display .pv-lobby h1 { width: 100%; }
+.pv-display .pv-lobby .pv-roster { width: min(420px, 100%); }
+.pv-display .pv-lobby .pv-fine { width: 100%; }
+.pv-display .pv-qr img { width: min(320px, 34vh); }
+
+@keyframes pv-bob { 50% { translate: 0 -2px; rotate: 3deg; } }
+@keyframes pv-deal { from { opacity: 0; transform: translateY(-10px) scale(0.94); } }
+@keyframes pv-flip { from { opacity: 0; transform: rotateX(80deg); } }
+@keyframes pv-pop { from { transform: scale(1.5); } }
+
+@media (max-width: 339px) {
+  .pv-crew[data-count='4'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pv .pv-pick { height: 60px; }
+  .pv-weather-card strong { font-size: 1.05rem; }
+  .pv-brand { font-size: 0.82rem; }
+}
+/* Short phones: the boats and the whole hand must be on screen together. */
+@media (max-height: 700px) and (max-width: 639px) {
+  .pv-game { gap: 6px; }
+  .pv-header { padding-top: 4px; }
+  .pv-tides { gap: 14px; }
+  .pv-tides > div { flex-direction: row; gap: 6px; }
+  .pv-tides small { max-width: 76px; text-align: left; line-height: 1.2; }
+  .pv-tides .pv-water-card { width: 44px; height: 52px; }
+  .pv-tides .pv-water-card strong { font-size: 1.25rem; }
+  .pv-tides .pv-water-card small { display: none; }
+  .pv-crew li { padding: 3px; }
+  .pv-tank { --boat: 22px; --sink: 5px; height: 34px; border-radius: 8px 8px 12px 12px; }
+  .pv-tank b { bottom: 0; font-size: 0.9rem; }
+  .pv-status { line-height: 1.2; }
+  .pv-status[data-idle] { display: none; }
+  .pv-hand { padding-top: 5px; }
+  .pv-prompt { margin-bottom: 2px !important; font-size: 0.85rem; }
+  .pv-cards { gap: 4px; padding-top: 4px; }
+  .pv .pv-pick { height: 54px; }
+  .pv-pick .pv-weather { width: 18px; }
+  .pv-pick .pv-weather-card strong { font-size: 1.05rem; }
+  .pv .pv-play { min-height: 46px; margin-top: 5px; }
+  .pv-hand-note { display: none; }
+}
+/* Wide screens: one row of cards and one row of boats leaves room for both. */
+@media (min-width: 640px) {
+  .pv-crew, .pv-crew[data-count='4'] { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .pv-cards, .pv-cards[data-count='10'] { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); max-width: 620px; }
+  .pv .pv-pick { height: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv *, .pv *::before { animation: none !important; transition: none !important; }
+}

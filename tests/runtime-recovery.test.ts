@@ -18,12 +18,12 @@ const call = (route: string, body?: unknown, token?: string) => runtime.dispatch
 });
 function liveFixture(name: string) {
   const f = fixture(name), delta = Date.now() - f.now;
-  const timestamps = new Set(['at', 'createdAt', 'updatedAt', 'expiresAt', 'deadline', 'pausedAt', 'disconnectedAt', 'nextAt', 'nextRoundAt', 'turnDeadline', 'hostLastSeenAt', 'lastSeenAt', 'lobbyActivityAt', 'roundStartedAt', 'startAt', 'inactivityWarningAt', 'inactivityEndsAt', 'joinedAt']);
+  const timestamps = new Set(['at', 'createdAt', 'updatedAt', 'expiresAt', 'deadline', 'pausedAt', 'disconnectedAt', 'nextAt', 'nextRoundAt', 'turnDeadline', 'hostLastSeenAt', 'lastSeenAt', 'lobbyActivityAt', 'roundStartedAt', 'turnStartedAt', 'advanceAt', 'paceAt', 'startAt', 'inactivityWarningAt', 'inactivityEndsAt', 'joinedAt']);
   const shift = (value: any): any => Array.isArray(value) ? value.map(shift) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, v]) => [key, typeof v === 'number' && timestamps.has(key) ? v + delta : shift(v)])) : value;
   f.state = shift(f.state); return f;
 }
 
-for (const name of ['just-one', 'sounds-fishy', 'wavelength', 'uno', 'monopoly-deal', 'skyjo', 'flip7', 'wikipedia-race', 'sea-salt-paper']) {
+for (const name of ['just-one', 'sounds-fishy', 'wavelength', 'uno', 'monopoly-deal', 'skyjo', 'flip7', 'wikipedia-race', 'sea-salt-paper', 'pompen-of-verzuipen']) {
   test(`local SQLite runtime: ${name} recovers a socket presence write failure`, { timeout: 30_000 }, async () => {
     const f = liveFixture(name);
     await call('seed', { key: f.key, state: f.state });
@@ -47,7 +47,7 @@ for (const name of ['just-one', 'sounds-fishy', 'wavelength', 'uno', 'monopoly-d
   });
 }
 
-for (const name of ['just-one', 'sounds-fishy', 'wavelength', 'uno', 'monopoly-deal', 'skyjo', 'flip7', 'wikipedia-race', 'sea-salt-paper']) {
+for (const name of ['just-one', 'sounds-fishy', 'wavelength', 'uno', 'monopoly-deal', 'skyjo', 'flip7', 'wikipedia-race', 'sea-salt-paper', 'pompen-of-verzuipen']) {
   test(`local SQLite runtime: ${name} survives an unconfirmed committed action and eviction`, async () => {
     const f = liveFixture(name);
     await call('seed', { key: f.key, state: f.state });
@@ -124,7 +124,7 @@ test('local SQLite runtime: Wikipedia race expires and saves partial replay rout
   assert.ok(ended.results[0].results.every((r: any) => r.finishedMs === null && r.route.at(-1).leftMs !== null));
 });
 
-for (const name of ['top10', 'just-one', 'sounds-fishy', 'wavelength', 'uno', 'monopoly-deal', 'skyjo', 'flip7', 'wikipedia-race', 'sea-salt-paper']) for (const operation of ['put', 'setAlarm', 'deleteAlarm']) {
+for (const name of ['top10', 'just-one', 'sounds-fishy', 'wavelength', 'uno', 'monopoly-deal', 'skyjo', 'flip7', 'wikipedia-race', 'sea-salt-paper', 'pompen-of-verzuipen']) for (const operation of ['put', 'setAlarm', 'deleteAlarm']) {
   test(`local SQLite runtime: ${name} recovers ${operation} failure without a partial command`, { timeout: 30_000 }, async () => {
     const f = liveFixture(name);
     await call('seed', { key: f.key, state: f.state });

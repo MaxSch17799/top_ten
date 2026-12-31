@@ -37,7 +37,7 @@ for (const type of GAME_TYPES.filter(id => id !== 'wavelength')) {
     if (display) assert.equal((await object.fetch(roomRequest('1234', 'communication', display))).status, 401);
   });
 
-  if (type !== 'wikipedia-race' && type !== 'sea-salt-paper') test(`${type}: a populated communication key survives pinned rollback gameplay and current reload`, async t => {
+  if (!['wikipedia-race', 'sea-salt-paper', 'pompen-of-verzuipen'].includes(type)) test(`${type}: a populated communication key survives pinned rollback gameplay and current reload`, async t => {
     const f = fixture(type); t.mock.method(Date, 'now', () => f.now);
     const h = new DurableHarness({ [f.key]: f.state }), object = new GameDurableObject(h.ctx, h.env);
     const token = type === 'top10' ? f.state.players[f.actor].playerToken : f.token;
