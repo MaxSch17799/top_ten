@@ -12,6 +12,7 @@ Start with [architecture](architecture.md) to understand the application, then u
 | Choose the next larger cleanup | [Refactoring roadmap](roadmap.md) |
 | Protect stored rooms, rollback, browser keys and platform boundaries | [Compatibility tests and CI](compatibility.md) |
 | Understand atomic saves, alarms and uncertain-action retries | [Persistence and recovery](persistence.md) |
+| Understand shared chat, reactions, lobby-code joining and their compatibility limits | [Room communication](communication.md) |
 
 ## Game guides
 
@@ -27,6 +28,8 @@ Existing guide locations stay stable so links from earlier work continue to work
 | Monopoly Deal | [MONOPOLY_DEAL.md](../MONOPOLY_DEAL.md) and [rules research](../MONOPOLY_DEAL_RESEARCH.md) |
 | Flip 7 | [FLIP7.md](../FLIP7.md) |
 | Skyjo | [SKYJO.md](../SKYJO.md) |
+| Wikipedia Race | [WIKIPEDIA_RACE.md](../WIKIPEDIA_RACE.md) |
+| Sea Salt & Paper | [SEA_SALT_PAPER.md](../SEA_SALT_PAPER.md) |
 
 ## Content authoring
 

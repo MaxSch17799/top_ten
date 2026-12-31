@@ -9,11 +9,11 @@ import { DurableHarness, createRequest, roomRequest } from './support/durable-ha
 test('registrations cover every game once, with unique storage keys and legacy precedence', () => {
   assert.deepEqual(Object.keys(registrations).sort(), [...GAME_TYPES].sort());
   assert.equal(new Set(Object.values(registrations).map(r => r.storageKey)).size, GAME_TYPES.length);
-  assert.deepEqual(ROOM_PRECEDENCE, ['skyjo', 'flip7', 'monopoly-deal', 'uno', 'wavelength', 'sounds-fishy', 'just-one', 'top10']);
+  assert.deepEqual(ROOM_PRECEDENCE, ['sea-salt-paper', 'wikipedia-race', 'skyjo', 'flip7', 'monopoly-deal', 'uno', 'wavelength', 'sounds-fishy', 'just-one', 'top10']);
   for (const id of GAME_TYPES) assert.doesNotThrow(() => registrations[id].preflight(undefined));
 });
 
-test('concurrent creation reserves exactly one game for all 64 incoming game pairs', async () => {
+test('concurrent creation reserves exactly one game for all registered incoming game pairs', async () => {
   for (const first of GAME_TYPES) for (const second of GAME_TYPES) {
     const h = new DurableHarness(), room = new GameDurableObject(h.ctx, h.env);
     const responses = await Promise.all([room.fetch(createRequest(first)), room.fetch(createRequest(second))]);

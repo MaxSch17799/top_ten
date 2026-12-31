@@ -1,0 +1,887 @@
+{
+  "source": {
+    "synthetic": true,
+    "description": "Initial Sea Salt & Paper schema v1; private pending draw. Predates no pinned rollback baseline."
+  },
+  "now": 1794909600000,
+  "key": "sea-salt-paper",
+  "gameType": "sea-salt-paper",
+  "state": {
+    "gameId": "1234",
+    "players": {
+      "A": {
+        "playerId": "A",
+        "nickname": "Anna",
+        "role": "HOST",
+        "token": "fixture-sea-host",
+        "connected": false,
+        "disconnectedAt": 1794909600000
+      },
+      "B": {
+        "playerId": "B",
+        "nickname": "Ben",
+        "role": "PLAYER",
+        "token": "fixture-sea-guest",
+        "connected": false,
+        "disconnectedAt": 1794909600000
+      }
+    },
+    "order": [
+      "A",
+      "B"
+    ],
+    "displayToken": "fixture-sea-display",
+    "settings": {
+      "target": 0,
+      "fixedRounds": 0,
+      "turnSeconds": 0,
+      "autoNext": false,
+      "startingPlayer": "A"
+    },
+    "version": 3,
+    "revision": 2,
+    "generation": 1,
+    "phase": "PLAY",
+    "step": "draw-choice",
+    "deck": [
+      {
+        "id": "sea-crab-2",
+        "type": "crab",
+        "colour": "darkBlue",
+        "illustration": "crab",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-crab-3",
+        "type": "crab",
+        "colour": "lightBlue",
+        "illustration": "crab",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-crab-4",
+        "type": "crab",
+        "colour": "lightBlue",
+        "illustration": "crab",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-crab-5",
+        "type": "crab",
+        "colour": "green",
+        "illustration": "crab",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-crab-6",
+        "type": "crab",
+        "colour": "green",
+        "illustration": "crab",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-crab-7",
+        "type": "crab",
+        "colour": "grey",
+        "illustration": "crab",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-crab-8",
+        "type": "crab",
+        "colour": "yellow",
+        "illustration": "crab",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-crab-9",
+        "type": "crab",
+        "colour": "orange",
+        "illustration": "crab",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-boat-1",
+        "type": "boat",
+        "colour": "darkBlue",
+        "illustration": "boat",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-boat-2",
+        "type": "boat",
+        "colour": "darkBlue",
+        "illustration": "boat",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-boat-3",
+        "type": "boat",
+        "colour": "lightBlue",
+        "illustration": "boat",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-boat-4",
+        "type": "boat",
+        "colour": "lightBlue",
+        "illustration": "boat",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-boat-5",
+        "type": "boat",
+        "colour": "black",
+        "illustration": "boat",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-boat-6",
+        "type": "boat",
+        "colour": "yellow",
+        "illustration": "boat",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-boat-7",
+        "type": "boat",
+        "colour": "yellow",
+        "illustration": "boat",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-boat-8",
+        "type": "boat",
+        "colour": "green",
+        "illustration": "boat",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-fish-1",
+        "type": "fish",
+        "colour": "darkBlue",
+        "illustration": "fish",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-fish-2",
+        "type": "fish",
+        "colour": "darkBlue",
+        "illustration": "fish",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-fish-3",
+        "type": "fish",
+        "colour": "lightBlue",
+        "illustration": "fish",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-fish-4",
+        "type": "fish",
+        "colour": "lightBlue",
+        "illustration": "fish",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-fish-5",
+        "type": "fish",
+        "colour": "black",
+        "illustration": "fish",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-fish-6",
+        "type": "fish",
+        "colour": "yellow",
+        "illustration": "fish",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-fish-7",
+        "type": "fish",
+        "colour": "green",
+        "illustration": "fish",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-shark-1",
+        "type": "shark",
+        "colour": "black",
+        "illustration": "shark",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-shark-2",
+        "type": "shark",
+        "colour": "black",
+        "illustration": "shark",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-shark-3",
+        "type": "shark",
+        "colour": "grey",
+        "illustration": "shark",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-shark-4",
+        "type": "shark",
+        "colour": "darkBlue",
+        "illustration": "shark",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-shark-5",
+        "type": "shark",
+        "colour": "purple",
+        "illustration": "shark",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-swimmer-1",
+        "type": "swimmer",
+        "colour": "black",
+        "illustration": "swimmer",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-swimmer-2",
+        "type": "swimmer",
+        "colour": "lightBlue",
+        "illustration": "swimmer",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-swimmer-3",
+        "type": "swimmer",
+        "colour": "yellow",
+        "illustration": "swimmer",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-swimmer-4",
+        "type": "swimmer",
+        "colour": "lightOrange",
+        "illustration": "swimmer",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-swimmer-5",
+        "type": "swimmer",
+        "colour": "lightOrange",
+        "illustration": "swimmer",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-shell-1",
+        "type": "shell",
+        "colour": "yellow",
+        "illustration": "shell",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-shell-2",
+        "type": "shell",
+        "colour": "yellow",
+        "illustration": "shell",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-shell-3",
+        "type": "shell",
+        "colour": "lightBlue",
+        "illustration": "shell",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-shell-4",
+        "type": "shell",
+        "colour": "purple",
+        "illustration": "shell",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-shell-5",
+        "type": "shell",
+        "colour": "lightOrange",
+        "illustration": "shell",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-shell-6",
+        "type": "shell",
+        "colour": "green",
+        "illustration": "shell",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-octopus-1",
+        "type": "octopus",
+        "colour": "darkBlue",
+        "illustration": "octopus",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-octopus-2",
+        "type": "octopus",
+        "colour": "black",
+        "illustration": "octopus",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-octopus-3",
+        "type": "octopus",
+        "colour": "purple",
+        "illustration": "octopus",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-octopus-4",
+        "type": "octopus",
+        "colour": "grey",
+        "illustration": "octopus",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-octopus-5",
+        "type": "octopus",
+        "colour": "green",
+        "illustration": "octopus",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-penguin-1",
+        "type": "penguin",
+        "colour": "black",
+        "illustration": "penguin",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-penguin-2",
+        "type": "penguin",
+        "colour": "grey",
+        "illustration": "penguin",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-penguin-3",
+        "type": "penguin",
+        "colour": "purple",
+        "illustration": "penguin",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-sailor-1",
+        "type": "sailor",
+        "colour": "pink",
+        "illustration": "sailor",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-sailor-2",
+        "type": "sailor",
+        "colour": "pink",
+        "illustration": "sailor",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-lighthouse-1",
+        "type": "lighthouse",
+        "colour": "darkBlue",
+        "illustration": "lighthouse",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-shoal-1",
+        "type": "shoal",
+        "colour": "lightBlue",
+        "illustration": "shoal",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-colony-1",
+        "type": "colony",
+        "colour": "yellow",
+        "illustration": "colony",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-captain-1",
+        "type": "captain",
+        "colour": "black",
+        "illustration": "captain",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-mermaid-1",
+        "type": "mermaid",
+        "colour": "white",
+        "illustration": "mermaid",
+        "expansion": "base"
+      }
+    ],
+    "discards": [
+      [
+        {
+          "id": "sea-crab-1",
+          "type": "crab",
+          "colour": "darkBlue",
+          "illustration": "crab",
+          "expansion": "base"
+        }
+      ],
+      [
+        {
+          "id": "sea-mermaid-4",
+          "type": "mermaid",
+          "colour": "white",
+          "illustration": "mermaid",
+          "expansion": "base"
+        }
+      ]
+    ],
+    "hands": {
+      "A": [],
+      "B": []
+    },
+    "played": {
+      "A": [],
+      "B": []
+    },
+    "pendingDraw": [
+      {
+        "id": "sea-mermaid-2",
+        "type": "mermaid",
+        "colour": "white",
+        "illustration": "mermaid",
+        "expansion": "base"
+      },
+      {
+        "id": "sea-mermaid-3",
+        "type": "mermaid",
+        "colour": "white",
+        "illustration": "mermaid",
+        "expansion": "base"
+      }
+    ],
+    "crabPile": null,
+    "protected": [],
+    "totals": {
+      "A": 0,
+      "B": 0
+    },
+    "round": 1,
+    "target": 40,
+    "turn": "A",
+    "starter": "A",
+    "previousEnder": null,
+    "lastChance": null,
+    "pausedAt": 1794909600000,
+    "deadline": null,
+    "timerRemaining": null,
+    "nextRoundAt": null,
+    "result": null,
+    "history": [],
+    "winners": [],
+    "victory": null,
+    "endedReason": null,
+    "events": [
+      {
+        "id": 1,
+        "type": "round",
+        "actor": "A"
+      },
+      {
+        "id": 2,
+        "type": "draw",
+        "actor": "A"
+      }
+    ],
+    "eventSequence": 2,
+    "expiresAt": 1794931200000,
+    "processed": [
+      {
+        "id": "fixture-sea-start",
+        "actor": "A",
+        "fingerprint": "{\"id\":\"fixture-sea-start\",\"type\":\"start\",\"generation\":1,\"revision\":0,\"round\":0}"
+      },
+      {
+        "id": "fixture-sea-draw",
+        "actor": "A",
+        "fingerprint": "{\"id\":\"fixture-sea-draw\",\"type\":\"draw\",\"generation\":1,\"revision\":1,\"round\":1}"
+      }
+    ],
+    "privateNotices": {}
+  },
+  "actor": "A",
+  "token": "fixture-sea-host",
+  "command": {
+    "route": "action",
+    "body": {
+      "id": "fixture-sea-resume",
+      "type": "resume",
+      "generation": 1,
+      "revision": 2,
+      "round": 1
+    }
+  },
+  "views": {
+    "A": {
+      "gameType": "sea-salt-paper",
+      "gameId": "1234",
+      "version": 3,
+      "revision": 2,
+      "generation": 1,
+      "phase": "PLAY",
+      "step": "draw-choice",
+      "settings": {
+        "target": 0,
+        "fixedRounds": 0,
+        "turnSeconds": 0,
+        "autoNext": false,
+        "startingPlayer": "A"
+      },
+      "round": 1,
+      "target": 40,
+      "turn": "A",
+      "players": [
+        {
+          "playerId": "A",
+          "nickname": "Anna",
+          "role": "HOST",
+          "connected": false,
+          "hand": [],
+          "handCount": 0,
+          "played": [],
+          "protected": false,
+          "total": 0,
+          "score": {
+            "total": 0,
+            "duos": 0,
+            "collectors": 0,
+            "multipliers": 0,
+            "mermaids": 0,
+            "colourBonus": 0,
+            "types": {
+              "crab": 0,
+              "boat": 0,
+              "fish": 0,
+              "shark": 0,
+              "swimmer": 0,
+              "shell": 0,
+              "octopus": 0,
+              "penguin": 0,
+              "sailor": 0,
+              "lighthouse": 0,
+              "shoal": 0,
+              "colony": 0,
+              "captain": 0,
+              "mermaid": 0
+            },
+            "colours": {},
+            "items": []
+          }
+        },
+        {
+          "playerId": "B",
+          "nickname": "Ben",
+          "role": "PLAYER",
+          "connected": false,
+          "hand": null,
+          "handCount": 0,
+          "played": [],
+          "protected": false,
+          "total": 0,
+          "score": null
+        }
+      ],
+      "deckCount": 54,
+      "discards": [
+        {
+          "count": 1,
+          "top": {
+            "id": "sea-crab-1",
+            "type": "crab",
+            "colour": "darkBlue",
+            "illustration": "crab",
+            "expansion": "base"
+          }
+        },
+        {
+          "count": 1,
+          "top": {
+            "id": "sea-mermaid-4",
+            "type": "mermaid",
+            "colour": "white",
+            "illustration": "mermaid",
+            "expansion": "base"
+          }
+        }
+      ],
+      "drawn": [
+        {
+          "id": "sea-mermaid-2",
+          "type": "mermaid",
+          "colour": "white",
+          "illustration": "mermaid",
+          "expansion": "base"
+        },
+        {
+          "id": "sea-mermaid-3",
+          "type": "mermaid",
+          "colour": "white",
+          "illustration": "mermaid",
+          "expansion": "base"
+        }
+      ],
+      "discardCard": null,
+      "crabCards": null,
+      "privateNotice": null,
+      "lastChance": null,
+      "deadline": null,
+      "paused": true,
+      "nextRoundAt": null,
+      "serverNow": 1794909600000,
+      "events": [
+        {
+          "id": 1,
+          "type": "round",
+          "actor": "A"
+        },
+        {
+          "id": 2,
+          "type": "draw",
+          "actor": "A"
+        }
+      ],
+      "result": null,
+      "history": [],
+      "winners": [],
+      "victory": null,
+      "yourPlayerId": "A",
+      "yourRole": "HOST",
+      "endedReason": null,
+      "displayUrl": "/g/1234/display#token=fixture-sea-display"
+    },
+    "B": {
+      "gameType": "sea-salt-paper",
+      "gameId": "1234",
+      "version": 3,
+      "revision": 2,
+      "generation": 1,
+      "phase": "PLAY",
+      "step": "draw-choice",
+      "settings": {
+        "target": 0,
+        "fixedRounds": 0,
+        "turnSeconds": 0,
+        "autoNext": false,
+        "startingPlayer": "A"
+      },
+      "round": 1,
+      "target": 40,
+      "turn": "A",
+      "players": [
+        {
+          "playerId": "A",
+          "nickname": "Anna",
+          "role": "HOST",
+          "connected": false,
+          "hand": null,
+          "handCount": 0,
+          "played": [],
+          "protected": false,
+          "total": 0,
+          "score": null
+        },
+        {
+          "playerId": "B",
+          "nickname": "Ben",
+          "role": "PLAYER",
+          "connected": false,
+          "hand": [],
+          "handCount": 0,
+          "played": [],
+          "protected": false,
+          "total": 0,
+          "score": {
+            "total": 0,
+            "duos": 0,
+            "collectors": 0,
+            "multipliers": 0,
+            "mermaids": 0,
+            "colourBonus": 0,
+            "types": {
+              "crab": 0,
+              "boat": 0,
+              "fish": 0,
+              "shark": 0,
+              "swimmer": 0,
+              "shell": 0,
+              "octopus": 0,
+              "penguin": 0,
+              "sailor": 0,
+              "lighthouse": 0,
+              "shoal": 0,
+              "colony": 0,
+              "captain": 0,
+              "mermaid": 0
+            },
+            "colours": {},
+            "items": []
+          }
+        }
+      ],
+      "deckCount": 54,
+      "discards": [
+        {
+          "count": 1,
+          "top": {
+            "id": "sea-crab-1",
+            "type": "crab",
+            "colour": "darkBlue",
+            "illustration": "crab",
+            "expansion": "base"
+          }
+        },
+        {
+          "count": 1,
+          "top": {
+            "id": "sea-mermaid-4",
+            "type": "mermaid",
+            "colour": "white",
+            "illustration": "mermaid",
+            "expansion": "base"
+          }
+        }
+      ],
+      "drawn": null,
+      "discardCard": null,
+      "crabCards": null,
+      "privateNotice": null,
+      "lastChance": null,
+      "deadline": null,
+      "paused": true,
+      "nextRoundAt": null,
+      "serverNow": 1794909600000,
+      "events": [
+        {
+          "id": 1,
+          "type": "round",
+          "actor": "A"
+        },
+        {
+          "id": 2,
+          "type": "draw",
+          "actor": "A"
+        }
+      ],
+      "result": null,
+      "history": [],
+      "winners": [],
+      "victory": null,
+      "yourPlayerId": "B",
+      "yourRole": "PLAYER",
+      "endedReason": null
+    },
+    "$display": {
+      "gameType": "sea-salt-paper",
+      "gameId": "1234",
+      "version": 3,
+      "revision": 2,
+      "generation": 1,
+      "phase": "PLAY",
+      "step": "draw-choice",
+      "settings": {
+        "target": 0,
+        "fixedRounds": 0,
+        "turnSeconds": 0,
+        "autoNext": false,
+        "startingPlayer": "A"
+      },
+      "round": 1,
+      "target": 40,
+      "turn": "A",
+      "players": [
+        {
+          "playerId": "A",
+          "nickname": "Anna",
+          "role": "HOST",
+          "connected": false,
+          "hand": null,
+          "handCount": 0,
+          "played": [],
+          "protected": false,
+          "total": 0,
+          "score": null
+        },
+        {
+          "playerId": "B",
+          "nickname": "Ben",
+          "role": "PLAYER",
+          "connected": false,
+          "hand": null,
+          "handCount": 0,
+          "played": [],
+          "protected": false,
+          "total": 0,
+          "score": null
+        }
+      ],
+      "deckCount": 54,
+      "discards": [
+        {
+          "count": 1,
+          "top": {
+            "id": "sea-crab-1",
+            "type": "crab",
+            "colour": "darkBlue",
+            "illustration": "crab",
+            "expansion": "base"
+          }
+        },
+        {
+          "count": 1,
+          "top": {
+            "id": "sea-mermaid-4",
+            "type": "mermaid",
+            "colour": "white",
+            "illustration": "mermaid",
+            "expansion": "base"
+          }
+        }
+      ],
+      "drawn": null,
+      "discardCard": null,
+      "crabCards": null,
+      "privateNotice": null,
+      "lastChance": null,
+      "deadline": null,
+      "paused": true,
+      "nextRoundAt": null,
+      "serverNow": 1794909600000,
+      "events": [
+        {
+          "id": 1,
+          "type": "round",
+          "actor": "A"
+        },
+        {
+          "id": 2,
+          "type": "draw",
+          "actor": "A"
+        }
+      ],
+      "result": null,
+      "history": [],
+      "winners": [],
+      "victory": null,
+      "yourPlayerId": null,
+      "yourRole": "DISPLAY",
+      "endedReason": null
+    }
+  }
+}

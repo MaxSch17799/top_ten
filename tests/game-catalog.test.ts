@@ -5,7 +5,8 @@ import { games } from '../frontend/src/lib/games.js';
 
 test('stable game IDs preserve the API allowlist and Top 10 creation fallback', () => {
   const legacy = ['top10', 'just-one', 'sounds-fishy', 'wavelength', 'uno', 'monopoly-deal', 'flip7', 'skyjo'];
-  assert.deepEqual([...GAME_TYPES], legacy);
+  assert.deepEqual([...GAME_TYPES], [...legacy, 'wikipedia-race', 'sea-salt-paper']);
+  assert.equal(isStandaloneGameType('wikipedia-race'), true);
   for (const id of legacy) {
     assert.equal(isGameType(id), true);
     assert.equal(isStandaloneGameType(id), id !== 'top10');

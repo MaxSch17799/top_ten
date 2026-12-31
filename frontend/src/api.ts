@@ -32,6 +32,7 @@ interface CreateGameFields {
 }
 
 type SettingsByGame = {
+  'sea-salt-paper': import('../../shared/seaSaltPaper').SeaSettings;
   'just-one': import('../../shared/justOne').JustOneSettings;
   'sounds-fishy': import('../../shared/soundsFishy').FishySettings;
   wavelength: import('../../shared/wavelength').WaveSettings;
@@ -39,6 +40,7 @@ type SettingsByGame = {
   'monopoly-deal': import('../../shared/monopolyDeal').DealSettings;
   flip7: import('../../shared/flip7').FlipSettings;
   skyjo: import('../../shared/skyjo').SkySettings;
+  'wikipedia-race': import('../../shared/wikipediaRace').WikiSettings;
 };
 /** The ID selects its own settings type; omitted IDs retain legacy Top 10 creation. */
 export type CreateGamePayload = CreateGameFields & (

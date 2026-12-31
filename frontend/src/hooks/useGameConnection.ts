@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { RoomConversationContext } from '../communication/context';
 import { buildWsUrl, fetchGameState } from '../api';
 import type { SerializedStateForPlayer } from '../lib/types';
 
@@ -8,6 +9,7 @@ type VersionedState = { gameId: string; version: number };
 export function useGameConnection<
   T extends VersionedState = SerializedStateForPlayer,
 >({ gameId, playerToken }: { gameId: string; playerToken?: string }) {
+  const conversation = useContext(RoomConversationContext);
   const identity = `${gameId}:${playerToken ?? ''}`;
   const [snapshot, setSnapshot] = useState<{
     state: T;
@@ -19,6 +21,7 @@ export function useGameConnection<
   const refreshRef = useRef<() => Promise<void>>(async () => {});
   useEffect(() => {
     if (!playerToken) return;
+    const unbind = conversation?.bind(playerToken);
     let disposed = false;
     let version = 0;
     let socket: WebSocket | null = null;
@@ -47,6 +50,8 @@ export function useGameConnection<
             error instanceof Error ? error.message : 'Connection failed',
           );
       }
+      // Social readback must never delay a completed game command or its controls.
+      if (!disposed) void conversation?.refresh();
     };
     refreshRef.current = refresh;
     const connect = () => {
@@ -69,6 +74,7 @@ export function useGameConnection<
           attempts = 0;
           lastMessageAt = Date.now();
           setWsStatus('open');
+          conversation?.setLive(true);
           void refresh();
         }
       };
@@ -77,6 +83,7 @@ export function useGameConnection<
         try {
           const data = JSON.parse(event.data);
           if (data.type === 'STATE' && data.payload) accept(data.payload as T);
+          if (!disposed) conversation?.event(data);
         } catch {
           /* ignore malformed messages */
         }
@@ -91,6 +98,7 @@ export function useGameConnection<
         if (disposed) return;
         socket = null;
         setWsStatus('closed');
+        conversation?.setLive(false);
         retry = window.setTimeout(
           connect,
           Math.min(30_000, 1000 * 2 ** attempts++),
@@ -98,6 +106,7 @@ export function useGameConnection<
       };
     };
     const wake = () => {
+      conversation?.visibility(document.visibilityState === 'visible');
       if (document.visibilityState === 'visible') {
         void refresh();
         connect();
@@ -121,6 +130,7 @@ export function useGameConnection<
     document.addEventListener('visibilitychange', wake);
     return () => {
       disposed = true;
+      unbind?.();
       if (retry !== undefined) clearTimeout(retry);
       clearInterval(poll);
       clearInterval(ping);
@@ -128,7 +138,7 @@ export function useGameConnection<
       window.removeEventListener('online', wake);
       document.removeEventListener('visibilitychange', wake);
     };
-  }, [gameId, identity, playerToken]);
+  }, [gameId, identity, playerToken, conversation]);
   const requestState = useCallback(() => refreshRef.current(), []);
   return {
     state:

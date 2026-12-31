@@ -1,0 +1,16 @@
+import { writeFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { applyAction, createState, expireState, serializeForPlayer } from '../backend-do/src/wikipediaRace/engine.js';
+import { DEFAULT_WIKI_SETTINGS, type WikiArticle, type WikiAction } from '../shared/wikipediaRace.js';
+const now = 1790000000000;
+const s = createState('1234', { playerId: 'wiki-host', nickname: 'Anna', role: 'HOST', token: 'fixture-wiki-host', connected: false }, { ...DEFAULT_WIKI_SETTINGS, selection: 'manual', startTitle: 'Earth', targetTitle: 'Apollo 11' }, now - 20000);
+s.players['wiki-guest'] = { playerId: 'wiki-guest', nickname: 'Ben', role: 'PLAYER', token: 'fixture-wiki-guest', connected: false }; s.order.push('wiki-guest');
+const provider = async (_lang: unknown, title: string): Promise<WikiArticle> => ({ pageId: title === 'Earth' ? 1 : title === 'Moon' ? 2 : 3, revision: title === 'Earth' ? 10 : title === 'Moon' ? 20 : 30, title, language: 'en', html: '<p>Synthetic compatibility fixture</p>', links: title === 'Earth' ? ['Moon'] : ['Apollo 11'], sourceUrl: '' });
+const act = (type: WikiAction['type'], extra: Partial<WikiAction> = {}) => ({ type, requestId: crypto.randomUUID(), generation: s.generation, round: s.round, revision: s.revision, ...extra });
+await applyAction(s, 'wiki-host', act('prepare'), now - 20000, provider);
+await applyAction(s, 'wiki-host', act('start'), now - 20000, provider); expireState(s, now - 15000);
+await applyAction(s, 'wiki-host', act('navigate', { title: 'Moon', sequence: 0 }), now - 10000, provider);
+await applyAction(s, 'wiki-host', act('pause'), now - 5000, provider);
+const paths = ['shared/wikipediaRace.ts', 'backend-do/src/wikipediaRace/engine.ts', 'backend-do/src/wikipediaRace/room.ts'];
+const hash = createHash('sha256'); for (const path of paths) hash.update(readFileSync(path));
+writeFileSync('tests/fixtures/rooms/wikipedia-race.json', JSON.stringify({ source: { synthetic: true, supportsHistoricalRollback: false, sha256: hash.digest('hex'), files: paths, note: 'Captured from the current implementation. Wikipedia Race does not exist in the older pinned rollback commits.' }, gameType: 'wikipedia-race', key: 'wikipedia-race', now, actor: 'wiki-host', token: 'fixture-wiki-host', state: s, views: Object.fromEntries(s.order.map(id => [id, serializeForPlayer(s, id, now)])), command: { route: 'action', body: act('resume') } }, null, 2) + '\n');

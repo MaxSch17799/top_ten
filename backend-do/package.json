@@ -13,10 +13,12 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "itty-router": "^5.0.22"
+    "itty-router": "^5.0.22",
+    "sanitize-html": "^2.18.1"
   },
   "devDependencies": {
-    "typescript": "^5.5.2",
-    "@cloudflare/workers-types": "^4.201.0"
+    "@cloudflare/workers-types": "^4.201.0",
+    "@types/sanitize-html": "^2.16.2",
+    "typescript": "^5.5.2"
   }
 }

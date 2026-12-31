@@ -6,7 +6,11 @@ import { checkedDealSettings } from '../shared/monopolyDeal.js';
 import { DurableHarness, createRequest, roomRequest } from './support/durable-harness.js';
 import { CHECKPOINT, ROLLBACK, fixture, importHistorical } from './support/historical-source.js';
 
-const names = [...GAME_TYPES, 'deal-staged-payment', 'skyjo-final-turns'];
+// Wikipedia Race did not exist in the pinned historical revisions. Its persisted
+// in-progress race and replay/recovery coverage lives in wikipedia-race.test.ts.
+// New games have their own initial-schema fixtures and recovery tests, since
+// these historical commits cannot read games that did not exist yet.
+const names = [...GAME_TYPES.filter(id => id !== 'wikipedia-race' && id !== 'sea-salt-paper'), 'deal-staged-payment', 'skyjo-final-turns'];
 const room = (h: DurableHarness) => new GameDurableObject(h.ctx, h.env);
 async function read(target: GameDurableObject, token: string) {
   const response = await target.fetch(roomRequest('1234', 'state', token));

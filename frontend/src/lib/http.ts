@@ -20,8 +20,16 @@ export async function parseJson<T>(response: Response): Promise<T> {
     if (response.ok) return {} as T;
     throw new ApiError('Empty response', 'REQUEST_FAILED', {}, response.status);
   }
-  const payload = JSON.parse(text) as JsonPayload;
-  if (!response.ok) throw new ApiError(String(payload.message ?? payload.error ?? 'Request failed'), String(payload.error ?? 'REQUEST_FAILED'), payload, response.status);
+  let payload: JsonPayload;
+  try { payload = JSON.parse(text) as JsonPayload; }
+  catch (error) {
+    if (response.ok) throw error;
+    throw new ApiError(response.status === 404 ? 'Lobby not found' : 'Request failed', 'REQUEST_FAILED', {}, response.status);
+  }
+  if (!response.ok) {
+    const failure = payload && typeof payload === 'object' ? payload : {};
+    throw new ApiError(String(failure.message ?? failure.error ?? 'Request failed'), String(failure.error ?? 'REQUEST_FAILED'), failure, response.status);
+  }
   return payload as T;
 }
 

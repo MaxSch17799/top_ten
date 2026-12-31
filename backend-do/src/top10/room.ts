@@ -1,4 +1,6 @@
 import type { Env } from '../env.js';
+import { roomCommunicationAccess } from '../platform/communicationAccess.js';
+import { serializeSocket } from '../platform/execution.js';
 import { commitRoom, RoomCommitError, reconnectClients } from '../platform/persistence.js';
 import { defaultQuestionBankId, questionBanks as staticQuestionBanks } from '../generated/questionBanks.js';
 import type { QuestionBankDefinition } from '../questionBankTypes.js';
@@ -141,6 +143,17 @@ function isQuestionBankDefinition(value: unknown): value is QuestionBankDefiniti
 }
 
 export class Top10Room {
+  async communication() {
+    await this.loadState();
+    if (!this.state) return null;
+    const s = this.state!;
+    return roomCommunicationAccess({
+      roomId: s.gameId, identity: s.hostToken, gameVersion: s.version, match: String(s.createdAt), phase: s.phase,
+      lifecycle: s.phase === 'ENDED' ? 'closed' : 'active', expiresAt: s.inactivityEndsAt ?? Infinity,
+      deadline: s.inactivityEndsAt, paused: false, clients: this.clients, decisionMaker: s.roundHostPlayerId,
+      members: Object.values(s.players).map(p => ({ id: p.playerId, nickname: p.nickname, token: p.playerToken, host: p.role === 'HOST', participating: p.status === 'ACTIVE' })),
+    });
+  }
   private state: GameState | null = null;
   private clients = new Map<string, Set<WebSocket>>();
   private loadingStatePromise: Promise<void> | null = null;
@@ -674,10 +687,10 @@ export class Top10Room {
   }
 
   private async runSocket(work: () => Promise<void>): Promise<void> {
-    await this.stateController.blockConcurrencyWhile(async () => {
+    await serializeSocket(this.stateController, () => this.stateController.blockConcurrencyWhile(async () => {
       try { await this.loadState(); await work(); }
       catch (error) { this.invalidate(); console.error('Top 10 connection update failed', error); }
-    });
+    }));
   }
 
   private async handleSocketMessage(playerId: string, event: MessageEvent): Promise<void> {

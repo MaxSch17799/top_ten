@@ -33,3 +33,11 @@ export function clearSession(): void {
   }
   window.localStorage.removeItem(STORAGE_KEY);
 }
+
+/** Explicit recovery only; leave unrelated per-room and legacy sessions untouched. */
+export function forgetSessionForGame(gameId: string): void {
+  window.localStorage.removeItem(sessionKey(gameId));
+  try {
+    if ((JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? 'null') as SessionData | null)?.gameId === gameId) window.localStorage.removeItem(STORAGE_KEY);
+  } catch { /* Preserve an unrelated malformed legacy value. */ }
+}

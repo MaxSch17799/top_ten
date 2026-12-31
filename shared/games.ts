@@ -8,6 +8,8 @@ export const GAME_TYPES = [
   'monopoly-deal',
   'flip7',
   'skyjo',
+  'wikipedia-race',
+  'sea-salt-paper',
 ] as const;
 
 export type GameType = (typeof GAME_TYPES)[number];

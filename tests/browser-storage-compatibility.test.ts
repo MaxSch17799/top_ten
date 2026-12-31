@@ -5,7 +5,7 @@ import { readUnoProfiles, writeUnoProfiles } from '../frontend/src/lib/unoProfil
 import { loadDealProfiles, saveDealProfiles } from '../frontend/src/lib/dealProfiles.js';
 import { loadFlipProfiles, saveFlipProfiles } from '../frontend/src/lib/flipProfiles.js';
 import { loadSkyProfiles, saveSkyProfiles } from '../frontend/src/lib/skyProfiles.js';
-import { loadSessionForGame, saveSession, clearSession } from '../frontend/src/lib/session.js';
+import { loadSessionForGame, saveSession, clearSession, forgetSessionForGame } from '../frontend/src/lib/session.js';
 
 const frozen = JSON.parse(readFileSync(new URL('./fixtures/browser-storage.json', import.meta.url), 'utf8'));
 const profiles = [
@@ -83,4 +83,14 @@ test('malformed per-room sessions do not fall back to a different legacy identit
   }
   b.fail(); assert.throws(() => loadSessionForGame('1234'), /Storage unavailable/);
   assert.throws(() => saveSession(frozen.session), /Storage unavailable/);
+});
+
+test('explicit seat recovery removes only the selected room and its matching legacy credential', t => {
+  const b = browser(t), { session, otherSession } = frozen;
+  saveSession(session); saveSession(otherSession);
+  forgetSessionForGame(session.gameId);
+  assert.equal(loadSessionForGame(session.gameId), null); assert.deepEqual(loadSessionForGame(otherSession.gameId), otherSession);
+  assert.equal(b.data.get('top10-top10-session'), JSON.stringify(otherSession));
+  forgetSessionForGame(otherSession.gameId);
+  assert.equal(b.data.has('top10-top10-session'), false);
 });

@@ -6,10 +6,11 @@ export class RoomCommitError extends Error {
   }
 }
 
-export async function commitRoom(storage: DurableObjectStorage, key: string, state: unknown, alarm: number | null): Promise<void> {
+export async function commitRoom(storage: DurableObjectStorage, key: string, state: unknown, alarm: number | null, parts: Record<string, unknown> = {}): Promise<void> {
   try {
     const snapshot = structuredClone(state);
     await storage.transaction(async transaction => {
+      for (const [partKey, part] of Object.entries(parts)) await transaction.put(partKey, part);
       await transaction.put(key, snapshot);
       if (alarm === null) await transaction.deleteAlarm();
       else await transaction.setAlarm(alarm);

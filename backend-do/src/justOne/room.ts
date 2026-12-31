@@ -1,5 +1,6 @@
 import { roomJson, broadcastViews, removeSocket, runSocketMutation } from '../platform/transport.js';
 import { commitRoom, RoomCommitError, reconnectClients } from '../platform/persistence.js';
+import { roomCommunicationAccess, communicationMembers } from '../platform/communicationAccess.js';
 import type { JustOneAction } from '../../../shared/justOne.js';
 import type { Env } from '../env.js';
 import { generateShortId, generateToken, normalizeNickname } from '../utils.js';
@@ -10,6 +11,7 @@ import {
   expireState,
   GameError,
   serializeForPlayer,
+  reviewerId,
   type JustOneState,
   type StoredPlayer,
   upgradeState,
@@ -17,6 +19,20 @@ import {
 
 // The existing Durable Object namespace remains the registry for both games.
 export class JustOneRoom {
+  async communication() {
+    if (!await this.exists()) return null;
+    const s = this.state!;
+    return roomCommunicationAccess({
+      roomId: s.gameId, identity: s.hostToken, gameVersion: s.version, match: String(s.generation), phase: s.phase,
+      lifecycle: s.phase === 'COMPLETED' ? (!!s.endedReason ? 'closed' : 'completed') : (Date.now() >= s.expiresAt ? 'closed' : 'active'),
+      expiresAt: s.expiresAt, deadline: s.deadline, paused: s.paused,
+      members: communicationMembers(s.players), clients: this.clients, decisionMaker: s.guesserId,
+      needsAttention: member => s.phase === 'CLUES' ? s.expected.includes(member.id) && !Object.hasOwn(s.submissions, member.id)
+        : ['REVIEW', 'ANSWER_REVIEW'].includes(s.phase) ? reviewerId(s) === member.id
+        : ['SELECTION', 'GUESSING'].includes(s.phase) && s.guesserId === member.id,
+      freeText: ['LOBBY', 'SELECTION', 'RESULT', 'COMPLETED'].includes(s.phase),
+    });
+  }
   private state: JustOneState | null = null;
   private loaded = false;
   private clients = new Map<string, Set<WebSocket>>();

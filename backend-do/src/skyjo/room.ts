@@ -1,5 +1,6 @@
 import { roomJson, broadcastViews, removeSocket, runSocketMutation, addSocket } from '../platform/transport.js';
 import { commitRoom, RoomCommitError, reconnectClients } from '../platform/persistence.js';
+import { roomCommunicationAccess, communicationMembers } from '../platform/communicationAccess.js';
 import type { SkyAction } from "../../../shared/skyjo.js";
 import type { Env } from "../env.js";
 import { generateShortId, generateToken, normalizeNickname } from "../utils.js";
@@ -17,6 +18,18 @@ import {
 
 /** Transport adapter only. Secrets stay in this server-side, persisted room value. */
 export class SkyjoRoom {
+  async communication() {
+    if (!await this.exists()) return null;
+    const s = this.state!;
+    return roomCommunicationAccess({
+      roomId: s.gameId, identity: s.displayToken, gameVersion: s.version, match: String(s.generation), phase: s.phase,
+      lifecycle: s.phase === 'COMPLETED' ? (!!s.endedReason ? 'closed' : 'completed') : (Date.now() >= s.expiresAt ? 'closed' : 'active'),
+      expiresAt: s.expiresAt, deadline: s.deadline, paused: s.pausedAt !== null,
+      members: communicationMembers(s.players), clients: this.clients, decisionMaker: s.pending?.owner ?? s.turn,
+      needsAttention: member => s.phase === 'SETUP' ? (s.starting[member.id] ?? 0) < s.settings.rules.startingCards : s.phase === 'PLAY' && (s.pending?.owner ?? s.turn) === member.id,
+      freeText: true,
+    });
+  }
   private state: SkyState | null = null;
   private loaded = false;
   private clients = new Map<string, Set<WebSocket>>();

@@ -13,6 +13,16 @@ interface GameListing {
 /** Homepage order and presentation; identifiers come from the shared contract. */
 export const games = [
   {
+    id: 'sea-salt-paper', title: 'Sea Salt & Paper', mark: '≈',
+    description: 'A pocket ocean. A clever collection. Know when to stop, or give fate one last chance.',
+    players: '2–4 players · phones or TV', kind: 'Collect & take a chance', path: '/sea-salt-paper',
+  },
+  {
+    id: 'wikipedia-race', title: 'Wikipedia Race', mark: 'W↗',
+    description: 'One starting point. A world of connections. Follow the links and find your way first.',
+    players: '1–12 players · English or German', kind: 'Explore & race', path: '/wikipedia-race',
+  },
+  {
     id: 'skyjo', title: 'Skyjo', mark: '-2',
     description: 'A little mystery. A lower score. Flip, swap, and clear your way to victory.',
     players: '2–8 players · phones or TV', kind: 'Reveal & outsmart', path: '/skyjo',

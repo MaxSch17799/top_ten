@@ -1,5 +1,6 @@
 import { roomJson, broadcastViews, removeSocket, runSocketMutation } from '../platform/transport.js';
 import { commitRoom, RoomCommitError, reconnectClients } from '../platform/persistence.js';
+import { roomCommunicationAccess, communicationMembers } from '../platform/communicationAccess.js';
 import type { FishyAction } from '../../../shared/soundsFishy.js';
 import type { Env } from '../env.js';
 import { generateShortId, generateToken, normalizeNickname } from '../utils.js';
@@ -17,6 +18,18 @@ import {
 
 // Reuse the existing Durable Object namespace and room-code registry.
 export class SoundsFishyRoom {
+  async communication() {
+    if (!await this.exists()) return null;
+    const s = this.state!;
+    return roomCommunicationAccess({
+      roomId: s.gameId, identity: s.displayToken, gameVersion: s.version, match: String(s.generation), phase: s.phase,
+      lifecycle: s.phase === 'COMPLETED' ? (!!s.endedReason ? 'closed' : 'completed') : (Date.now() >= s.expiresAt ? 'closed' : 'active'),
+      expiresAt: s.expiresAt, deadline: s.deadline, paused: s.paused,
+      members: communicationMembers(s.players), clients: this.clients, decisionMaker: s.phase === 'ELIMINATION' ? s.guesserId : null,
+      needsAttention: member => s.phase === 'COLLECTION' ? s.fish.includes(member.id) && !Object.hasOwn(s.submissions, member.id) : s.phase === 'ELIMINATION' && s.guesserId === member.id,
+      freeText: ['LOBBY', 'ELIMINATION', 'RESULT', 'COMPLETED'].includes(s.phase),
+    });
+  }
   private state: FishyState | null = null;
   private loaded = false;
   private clients = new Map<string, Set<WebSocket>>();

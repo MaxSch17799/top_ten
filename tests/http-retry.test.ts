@@ -12,3 +12,10 @@ test('API failures preserve their status and distinguish uncertain outcomes from
   assert.equal(isUncertainFailure(new DOMException('Timed out', 'TimeoutError')), true);
   assert.deepEqual(await parseJson(new Response('{"success":true}')), { success: true });
 });
+
+test('plain-text missing rooms retain HTTP status while malformed successful responses remain uncertain', async () => {
+  await assert.rejects(parseJson(new Response('Game not found', { status: 404 })), error => {
+    assert.ok(error instanceof ApiError); assert.equal(error.status, 404); assert.equal(isUncertainFailure(error), false); return true;
+  });
+  await assert.rejects(parseJson(new Response('{invalid')), SyntaxError);
+});

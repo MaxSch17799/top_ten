@@ -1,0 +1,326 @@
+{
+  "source": {
+    "synthetic": true,
+    "supportsHistoricalRollback": false,
+    "sha256": "7738a80b60db0c2dce7740568a7cb7b925d44180002fd3bfdc84457eafe96a37",
+    "files": [
+      "shared/wikipediaRace.ts",
+      "backend-do/src/wikipediaRace/engine.ts",
+      "backend-do/src/wikipediaRace/room.ts"
+    ],
+    "note": "Captured from the current implementation. Wikipedia Race does not exist in the older pinned rollback commits."
+  },
+  "gameType": "wikipedia-race",
+  "key": "wikipedia-race",
+  "now": 1790000000000,
+  "actor": "wiki-host",
+  "token": "fixture-wiki-host",
+  "state": {
+    "gameId": "1234",
+    "version": 6,
+    "revision": 6,
+    "generation": 1,
+    "phase": "RACING",
+    "settings": {
+      "mode": "sprint",
+      "language": "en",
+      "difficulty": "medium",
+      "selection": "manual",
+      "challengeId": "",
+      "startTitle": "Earth",
+      "targetTitle": "Apollo 11",
+      "rounds": 3,
+      "timeLimitSeconds": 300,
+      "ending": "all",
+      "tournamentScoring": "sprint",
+      "allowBack": false,
+      "maxClicks": 0
+    },
+    "players": {
+      "wiki-host": {
+        "playerId": "wiki-host",
+        "nickname": "Anna",
+        "role": "HOST",
+        "token": "fixture-wiki-host",
+        "connected": false
+      },
+      "wiki-guest": {
+        "playerId": "wiki-guest",
+        "nickname": "Ben",
+        "role": "PLAYER",
+        "token": "fixture-wiki-guest",
+        "connected": false
+      }
+    },
+    "order": [
+      "wiki-host",
+      "wiki-guest"
+    ],
+    "round": 1,
+    "start": {
+      "pageId": 1,
+      "revision": 10,
+      "title": "Earth"
+    },
+    "target": {
+      "pageId": 3,
+      "revision": 30,
+      "title": "Apollo 11"
+    },
+    "runs": {
+      "wiki-host": {
+        "route": [
+          {
+            "pageId": 1,
+            "revision": 10,
+            "title": "Earth",
+            "enteredMs": 0,
+            "leftMs": 5000
+          },
+          {
+            "pageId": 2,
+            "revision": 20,
+            "title": "Moon",
+            "enteredMs": 5000,
+            "leftMs": null
+          }
+        ],
+        "trail": [
+          {
+            "pageId": 1,
+            "revision": 10,
+            "title": "Earth"
+          },
+          {
+            "pageId": 2,
+            "revision": 20,
+            "title": "Moon"
+          }
+        ],
+        "finishedMs": null,
+        "stopped": false,
+        "requestIds": []
+      },
+      "wiki-guest": {
+        "route": [
+          {
+            "pageId": 1,
+            "revision": 10,
+            "title": "Earth",
+            "enteredMs": 0,
+            "leftMs": null
+          }
+        ],
+        "trail": [
+          {
+            "pageId": 1,
+            "revision": 10,
+            "title": "Earth"
+          }
+        ],
+        "finishedMs": null,
+        "stopped": false,
+        "requestIds": []
+      }
+    },
+    "results": [],
+    "startAt": 1789999985000,
+    "deadline": 1790000285000,
+    "pausedAt": 1789999995000,
+    "pausedMs": 0,
+    "expiresAt": 1790014395000,
+    "message": "Custom challenge · route not preverified",
+    "requests": {
+      "wiki-host": [
+        "ad9667f8-a4d0-4aa4-b574-47596cac958e",
+        "29ac9e18-f3fe-47f9-811f-7ef4c261382e",
+        "c32d6ba1-6481-43d7-98aa-64e99cc3d44c",
+        "52c247ef-8dd8-45d8-9ee2-4355256365f3"
+      ]
+    },
+    "usedChallenges": []
+  },
+  "views": {
+    "wiki-host": {
+      "gameId": "1234",
+      "gameType": "wikipedia-race",
+      "version": 6,
+      "revision": 6,
+      "generation": 1,
+      "phase": "RACING",
+      "settings": {
+        "mode": "sprint",
+        "language": "en",
+        "difficulty": "medium",
+        "selection": "manual",
+        "challengeId": "",
+        "startTitle": "Earth",
+        "targetTitle": "Apollo 11",
+        "rounds": 3,
+        "timeLimitSeconds": 300,
+        "ending": "all",
+        "tournamentScoring": "sprint",
+        "allowBack": false,
+        "maxClicks": 0
+      },
+      "players": [
+        {
+          "playerId": "wiki-host",
+          "nickname": "Anna",
+          "role": "HOST",
+          "connected": false,
+          "clicks": 1,
+          "finishedMs": null,
+          "place": null,
+          "stopped": false,
+          "total": 0
+        },
+        {
+          "playerId": "wiki-guest",
+          "nickname": "Ben",
+          "role": "PLAYER",
+          "connected": false,
+          "clicks": 0,
+          "finishedMs": null,
+          "place": null,
+          "stopped": false,
+          "total": 0
+        }
+      ],
+      "yourPlayerId": "wiki-host",
+      "round": 1,
+      "start": {
+        "pageId": 1,
+        "revision": 10,
+        "title": "Earth"
+      },
+      "target": {
+        "pageId": 3,
+        "revision": 30,
+        "title": "Apollo 11"
+      },
+      "current": {
+        "pageId": 2,
+        "revision": 20,
+        "title": "Moon"
+      },
+      "sequence": 1,
+      "canBack": false,
+      "route": [
+        {
+          "pageId": 1,
+          "revision": 10,
+          "title": "Earth",
+          "enteredMs": 0,
+          "leftMs": 5000
+        },
+        {
+          "pageId": 2,
+          "revision": 20,
+          "title": "Moon",
+          "enteredMs": 5000,
+          "leftMs": null
+        }
+      ],
+      "startAt": 1789999985000,
+      "deadline": 1790000285000,
+      "paused": true,
+      "elapsedMs": 10000,
+      "serverNow": 1790000000000,
+      "results": [],
+      "message": "Custom challenge · route not preverified"
+    },
+    "wiki-guest": {
+      "gameId": "1234",
+      "gameType": "wikipedia-race",
+      "version": 6,
+      "revision": 6,
+      "generation": 1,
+      "phase": "RACING",
+      "settings": {
+        "mode": "sprint",
+        "language": "en",
+        "difficulty": "medium",
+        "selection": "manual",
+        "challengeId": "",
+        "startTitle": "Earth",
+        "targetTitle": "Apollo 11",
+        "rounds": 3,
+        "timeLimitSeconds": 300,
+        "ending": "all",
+        "tournamentScoring": "sprint",
+        "allowBack": false,
+        "maxClicks": 0
+      },
+      "players": [
+        {
+          "playerId": "wiki-host",
+          "nickname": "Anna",
+          "role": "HOST",
+          "connected": false,
+          "clicks": 1,
+          "finishedMs": null,
+          "place": null,
+          "stopped": false,
+          "total": 0
+        },
+        {
+          "playerId": "wiki-guest",
+          "nickname": "Ben",
+          "role": "PLAYER",
+          "connected": false,
+          "clicks": 0,
+          "finishedMs": null,
+          "place": null,
+          "stopped": false,
+          "total": 0
+        }
+      ],
+      "yourPlayerId": "wiki-guest",
+      "round": 1,
+      "start": {
+        "pageId": 1,
+        "revision": 10,
+        "title": "Earth"
+      },
+      "target": {
+        "pageId": 3,
+        "revision": 30,
+        "title": "Apollo 11"
+      },
+      "current": {
+        "pageId": 1,
+        "revision": 10,
+        "title": "Earth"
+      },
+      "sequence": 0,
+      "canBack": false,
+      "route": [
+        {
+          "pageId": 1,
+          "revision": 10,
+          "title": "Earth",
+          "enteredMs": 0,
+          "leftMs": null
+        }
+      ],
+      "startAt": 1789999985000,
+      "deadline": 1790000285000,
+      "paused": true,
+      "elapsedMs": 10000,
+      "serverNow": 1790000000000,
+      "results": [],
+      "message": "Custom challenge · route not preverified"
+    }
+  },
+  "command": {
+    "route": "action",
+    "body": {
+      "type": "resume",
+      "requestId": "6f4cc728-a3a1-4279-a76c-effac41c72c5",
+      "generation": 1,
+      "round": 1,
+      "revision": 6
+    }
+  }
+}

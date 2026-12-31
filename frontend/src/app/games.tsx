@@ -18,6 +18,10 @@ const SkyjoHome = lazy(() => import('../components/SkyjoHome'));
 const MonopolyDealGame = lazy(() => import('../components/MonopolyDealGame'));
 const Flip7Game = lazy(() => import('../components/Flip7Game'));
 const SkyjoGame = lazy(() => import('../components/SkyjoGame'));
+const WikipediaRaceHome = lazy(() => import('../components/WikipediaRaceHome'));
+const WikipediaRaceGame = lazy(() => import('../components/WikipediaRaceGame'));
+const SeaSaltPaperHome = lazy(() => import('../components/SeaSaltPaperHome'));
+const SeaSaltPaperGame = lazy(() => import('../components/SeaSaltPaperGame'));
 
 interface GameRegistration {
   Home: ComponentType;
@@ -35,6 +39,8 @@ const listing = (id: GameType) => {
 
 /** Frontend components only. Existing eager/lazy boundaries and URL paths are retained. */
 export const gameComponents = {
+  'sea-salt-paper': { ...listing('sea-salt-paper'), Home: SeaSaltPaperHome, Room: SeaSaltPaperGame, hasDisplay: true, loading: 'Unfolding your ocean…' },
+  'wikipedia-race': { ...listing('wikipedia-race'), Home: WikipediaRaceHome, Room: WikipediaRaceGame, hasDisplay: false, loading: 'Finding your next connection…' },
   top10: { ...listing('top10'), Home: LandingView, Room: GameShell, hasDisplay: false, loading: 'Finding your game…' },
   'just-one': { ...listing('just-one'), Home: JustOneHome, Room: JustOneGame, hasDisplay: false, loading: 'Finding your game…' },
   'sounds-fishy': { ...listing('sounds-fishy'), Home: SoundsFishyHome, Room: SoundsFishyGame, hasDisplay: true, loading: 'Finding your game…' },

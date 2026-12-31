@@ -1,4 +1,5 @@
 import { RoomCommitError } from './persistence.js';
+import { serializeSocket } from './execution.js';
 
 export type RoomClients = Map<string, Set<WebSocket>>;
 
@@ -54,11 +55,11 @@ export function removeSocket(clients: RoomClients, id: string, sockets: Set<WebS
 
 /** Presence writes need the same recovery as HTTP writes, even after a socket closes. */
 export function runSocketMutation(ctx: DurableObjectState, operation: () => Promise<void>, invalidate: () => void) {
-  ctx.waitUntil(ctx.blockConcurrencyWhile(async () => {
+  ctx.waitUntil(serializeSocket(ctx, () => ctx.blockConcurrencyWhile(async () => {
     try { await operation(); }
     catch (error) {
       if (error instanceof RoomCommitError) invalidate();
       else throw error;
     }
-  }).catch(error => { console.error('Socket presence update failed', error); }));
+  })).catch(error => { console.error('Socket presence update failed', error); }));
 }

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { games } from '../lib/games';
 import { useFishyLanguage } from '../lib/fishyI18n';
+import LobbyCodeForm from './LobbyCodeForm';
 
 export default function GameSelection() {
   const { language, setLanguage, t } = useFishyLanguage();
@@ -15,6 +16,7 @@ export default function GameSelection() {
           <span>{t('Great games.')}</span>
         </h1>
         <p className="tagline">{t('Bring your people. Pick your next obsession.')}</p>
+        <LobbyCodeForm />
         <div className="game-grid">
           {games.map((game) => (
             <Link

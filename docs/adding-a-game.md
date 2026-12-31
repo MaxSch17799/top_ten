@@ -27,6 +27,8 @@ Create `backend-do/src/<game>/room.ts`. Reuse the closest existing adapter's con
 
 Use the tested `commitRoom` mechanism for state and next-alarm persistence. Keep deadline selection game-owned, invalidate cached state on a `RoomCommitError`, and reconnect clients for authoritative readback. Retain the original command ID/replay fields on uncertain retries; a returned error does not necessarily mean no durable change occurred. See [persistence and recovery](persistence.md).
 
+For shared chat, implement the optional read-only `communication()` projection using `platform/communicationAccess.ts`: current members/host, phase-specific speaking policy, stable room identity, lifecycle, deadlines, action-needed indication and existing socket recipients. Keep hidden game state inside the adapter. Do not copy chat persistence/routes or tick game rules from this accessor. The dispatcher advertises support and the normal connection supplies the shared UI automatically. See [room communication](communication.md), including the seven opted-in adapters and Wavelength's separate discussion.
+
 The current integration points are intentionally explicit:
 
 | File | Change |

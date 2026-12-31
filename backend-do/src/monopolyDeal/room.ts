@@ -1,5 +1,6 @@
 import { roomJson, broadcastViews, removeSocket, runSocketMutation, addSocket } from '../platform/transport.js';
 import { commitRoom, RoomCommitError, reconnectClients } from '../platform/persistence.js';
+import { roomCommunicationAccess, communicationMembers } from '../platform/communicationAccess.js';
 import type { DealAction } from "../../../shared/monopolyDeal.js";
 import type { Env } from "../env.js";
 import { checkedDealSettings } from "../../../shared/monopolyDeal.js";
@@ -18,6 +19,17 @@ import {
 
 /** Transport adapter only. Secrets stay in this server-side, persisted room value. */
 export class MonopolyDealRoom {
+  async communication() {
+    if (!await this.exists()) return null;
+    const s = this.state!;
+    return roomCommunicationAccess({
+      roomId: s.gameId, identity: s.displayToken, gameVersion: s.version, match: String(s.generation), phase: s.phase,
+      lifecycle: Date.now() >= s.expiresAt ? 'closed' : s.phase === 'COMPLETED' ? 'completed' : 'active',
+      expiresAt: s.expiresAt, deadline: s.pending?.deadline ?? s.turnDeadline, paused: false,
+      members: communicationMembers(s.players), clients: this.clients, decisionMaker: s.pending?.responder ?? s.turn,
+      freeText: true,
+    });
+  }
   private state: DealState | null = null;
   private loaded = false;
   private clients = new Map<string, Set<WebSocket>>();
