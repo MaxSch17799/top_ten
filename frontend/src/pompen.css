@@ -84,7 +84,8 @@
 .pv-water-fill { position: absolute; inset: auto 0 0; background: linear-gradient(#5cb6da, #2b7ea8); }
 .pv-water-fill::before { content: ''; position: absolute; left: 0; right: 0; top: -5px; height: 6px; background: radial-gradient(circle at 6px 8px, #5cb6da 7px, transparent 7.5px) repeat-x; background-size: 12px 6px; }
 .pv-water-card strong { position: relative; font-size: 1.6rem; line-height: 1; text-shadow: 0 1px 0 #fff, 0 0 8px #fff; }
-.pv-water-card small { position: relative; text-shadow: 0 0 4px #fff, 0 0 4px #fff; font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.pv .pv-water-card small { position: relative; color: var(--pv-ink); text-shadow: 0 0 4px #fff, 0 0 4px #fff; font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.pv-display .pv-water-card small { font-size: 0.8rem; }
 .pv-buoy { flex: none; vertical-align: middle; }
 .pv-buoy.is-spent { filter: grayscale(1); opacity: 0.45; }
 
