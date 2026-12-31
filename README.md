@@ -1,6 +1,6 @@
 # Max & Alina's Game Night
 
-Ten multiplayer games in one React/TypeScript website, hosted on Cloudflare Pages with a Worker and persistent Durable Object lobbies.
+Eleven multiplayer games in one React/TypeScript website, hosted on Cloudflare Pages with a Worker and persistent Durable Object lobbies.
 
 **[Documentation index](docs/README.md)** | [Architecture](docs/architecture.md) | [Add a game](docs/adding-a-game.md) | [Styling](docs/styling.md) | [Next refactors](docs/roadmap.md)
 
@@ -8,6 +8,7 @@ Ten multiplayer games in one React/TypeScript website, hosted on Cloudflare Page
 
 | Game | Home route | Implementation guide |
 | --- | --- | --- |
+| Pompen of verzuipen | `/pompen-of-verzuipen` | [POMPEN_OF_VERZUIPEN.md](POMPEN_OF_VERZUIPEN.md) |
 | Top 10 | `/top10` | [Original platform notes](docs/reference/legacy-project-notes.md) |
 | Just One | `/just-one` | [Rules, language and word-bank notes](docs/reference/legacy-project-notes.md) |
 | Sounds Fishy | `/sounds-fishy` | [SOUNDS_FISHY.md](SOUNDS_FISHY.md) |
@@ -21,7 +22,7 @@ Ten multiplayer games in one React/TypeScript website, hosted on Cloudflare Page
 
 `/` selects a game or accepts a four-digit lobby number to open the correct game directly. `/g/:code` opens an invitation; supported games use `/g/:code/display` for a read-only TV. Original Top 10 `/host` and invitation links remain supported. Admin routes and existing game-specific behavior are retained.
 
-Nine games share optional room chat and quick reactions, with host switches and personal quiet mode. Wavelength retains its existing discussion chat. See [room communication](docs/communication.md) for phase restrictions, retention and implementation details.
+Ten games share optional room chat and quick reactions, with host switches and personal quiet mode. Wavelength retains its existing discussion chat. See [room communication](docs/communication.md) for phase restrictions, retention and implementation details.
 
 ## Get started
 

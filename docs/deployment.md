@@ -1,6 +1,8 @@
 # Existing Cloudflare deployment
 
-The production frontend is the Git-connected Pages project `top-ten`, with production branch `main`, at <https://top-ten.pages.dev/>. The Worker is `top-ten` at <https://top-ten.maxschimmel17799.workers.dev>. These names come from the current repository configuration and recorded deployments; this cleanup does not change hosting or publish a release.
+The production frontend is the Git-connected Pages project `top-ten`, with production branch `main`, at <https://top-ten.pages.dev/>. The Worker is `top-ten` at <https://top-ten.maxschimmel17799.workers.dev>.
+
+**A push to `main` releases both.** Cloudflare builds the Pages site and, through Workers Builds (the `Workers Builds: top-ten` check), deploys the Worker. GitHub Actions runs `verify` alongside them; it does not hold either deployment back. Run the checks below before pushing to `main`.
 
 ## Configuration ownership
 
@@ -23,13 +25,13 @@ Use the [development commands](development.md): `npm run check`, `npm run build`
 
 ## Publish when a release is intended
 
-These commands publish to the existing project. Publish the Worker before a frontend that needs new endpoints or game dispatch.
+Pushing to `main` is the normal release. The commands below publish by hand to the same project. Publish the Worker before a frontend that needs new endpoints or game dispatch.
 
 ```sh
 npm run deploy:worker
 ```
 
-For Pages, either push a deliberately reviewed release to the existing production branch, or publish already-built assets manually:
+For Pages, publish already-built assets manually:
 
 ```sh
 npx wrangler pages deploy frontend/dist --project-name top-ten --branch main

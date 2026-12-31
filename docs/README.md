@@ -30,6 +30,7 @@ Existing guide locations stay stable so links from earlier work continue to work
 | Skyjo | [SKYJO.md](../SKYJO.md) |
 | Wikipedia Race | [WIKIPEDIA_RACE.md](../WIKIPEDIA_RACE.md) |
 | Sea Salt & Paper | [SEA_SALT_PAPER.md](../SEA_SALT_PAPER.md) |
+| Pompen of verzuipen | [POMPEN_OF_VERZUIPEN.md](../POMPEN_OF_VERZUIPEN.md) |
 
 ## Content authoring
 

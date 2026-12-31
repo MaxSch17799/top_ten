@@ -4,7 +4,7 @@ The homepage accepts a four-digit lobby number and opens the existing `/g/:code`
 
 ## Player experience
 
-Top 10, Just One, Sounds Fishy, UNO, Monopoly Deal, Flip 7, Skyjo, Wikipedia Race and Sea Salt & Paper share one communication service and drawer. Wavelength deliberately keeps its existing discussion chat. This release adds social communication alongside existing gameplay; it does not make verbal game modes fully playable through text.
+Top 10, Just One, Sounds Fishy, UNO, Monopoly Deal, Flip 7, Skyjo, Wikipedia Race, Sea Salt & Paper and Pompen of verzuipen share one communication service and drawer. Wavelength deliberately keeps its existing discussion chat. This release adds social communication alongside existing gameplay; it does not make verbal game modes fully playable through text.
 
 Chat starts closed, with no sounds. The toolbar reserves space above the game. Desktop uses a nonmodal drawer; narrow screens use a modal panel fitted to the visual viewport. Return to game is always available. Each adapter supplies the current viewer's action-needed indicator and public deadline; chat never pauses a game. An open panel keeps its draft when decisions arrive.
 

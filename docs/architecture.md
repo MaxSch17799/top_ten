@@ -58,7 +58,7 @@ Backend folders use `justOne`, `soundsFishy`, and `monopolyDeal`; public IDs use
 6. Commands pass through the adapter to the engine. The adapter commits room state and the next alarm together, then broadcasts separately projected views. Unconfirmed writes invalidate its cache and reconnect sockets; HTTP errors distinguish retryable uncertainty from rejected moves. Top 10 prompt selection also persists before broadcasting. See [persistence and recovery](persistence.md) for the failure contract and local-runtime tests.
 7. Durable Object alarms advance timers/automatic rounds and handle expiry. A connected TV or host browser is not the timer authority.
 
-Nine adapters also expose a read-only communication projection. The dispatcher shares its executor with socket mutations and routes chat to an independent bounded sidecar; chat writes never touch game values or alarms. The frontend conversation drawer receives credentials, sync events and lifecycle through the existing `useGameConnection` instance, with independent readback so chat outages cannot hold game controls. Wavelength retains its existing in-game discussion. See [room communication](communication.md).
+Ten adapters also expose a read-only communication projection. The dispatcher shares its executor with socket mutations and routes chat to an independent bounded sidecar; chat writes never touch game values or alarms. The frontend conversation drawer receives credentials, sync events and lifecycle through the existing `useGameConnection` instance, with independent readback so chat outages cannot hold game controls. Wavelength retains its existing in-game discussion. See [room communication](communication.md).
 
 ## Boundaries to preserve
 
@@ -72,7 +72,7 @@ Nine adapters also expose a read-only communication projection. The dispatcher s
 
 ## Current extension points and remaining duplication
 
-The codebase has ten games and a useful engine/adapter/UI separation for nine of them. Game IDs are shared. Exhaustive frontend and backend maps register home/room components, supported displays, settings preflight and adapter factories. The dispatcher serializes ownership resolution and creation, caches the selected adapter, and preserves historical storage-key precedence. This does **not** claim that adding one registry entry fully installs a game; follow the [integration guide](adding-a-game.md).
+The codebase has eleven games and a useful engine/adapter/UI separation for ten of them. Game IDs are shared. Exhaustive frontend and backend maps register home/room components, supported displays, settings preflight and adapter factories. The dispatcher serializes ownership resolution and creation, caches the selected adapter, and preserves historical storage-key precedence. This does **not** claim that adding one registry entry fully installs a game; follow the [integration guide](adding-a-game.md).
 
 The closest repeated room adapters are UNO, Monopoly Deal, Flip 7, and Skyjo. Shared composed helpers cover JSON responses, per-identity broadcasts, bounded socket membership, presence-write recovery and atomic persistence. Token lookup, game deadlines, commands and usage tracking remain explicit. Their rules, recovery behavior, settings, and view projection differ. No universal room superclass or generic rules engine is introduced. Frozen rooms, rollback execution and local runtime recovery tests protect these boundaries.
 

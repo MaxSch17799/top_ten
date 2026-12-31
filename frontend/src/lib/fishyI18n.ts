@@ -1,5 +1,7 @@
 import { useInterfaceLanguage } from '../hooks/useInterfaceLanguage';
 const de: Record<string, string> = {
+  'The water is rising. Play your weather cards well and keep your lifebuoys dry.': 'Das Wasser steigt. Spiel deine Wetterkarten klug und halte deine Rettungsringe trocken.',
+  '3–6 players · phones or TV': '3–6 Personen · Handy oder TV', 'Stay afloat': 'Oben bleiben',
   'A pocket ocean. A clever collection. Know when to stop, or give fate one last chance.': 'Ein kleiner Ozean. Eine clevere Sammlung. Finde den richtigen Moment zum Stoppen – oder wage die letzte Chance.',
   '2–4 players · phones or TV': '2–4 Personen · Handy oder TV', 'Collect & take a chance': 'Sammeln & etwas wagen',
   'Read the room. Find the frequency.': 'Spürt die Stimmung. Findet die Wellenlänge.',

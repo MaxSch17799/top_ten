@@ -542,3 +542,5 @@ summary:focus-visible {
 .game-wikipedia-race .game-mark { font-family: Georgia, serif; letter-spacing: -.12em; }
 .game-sea-salt-paper { background: linear-gradient(135deg, #e7efe6, #c8e3df); color: #173e4b; }
 .game-sea-salt-paper .game-mark { background: #347b7d; color: #fff8e7; font: italic 4rem Georgia, serif; }
+.game-tile.game-pompen-of-verzuipen { --tile-accent: #ffd166; }
+.game-pompen-of-verzuipen .game-mark { background: #e8492f; color: #fff8e7; }

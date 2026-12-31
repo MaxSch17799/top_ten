@@ -10,7 +10,8 @@ import { CHECKPOINT, ROLLBACK, fixture, importHistorical } from './support/histo
 // in-progress race and replay/recovery coverage lives in wikipedia-race.test.ts.
 // New games have their own initial-schema fixtures and recovery tests, since
 // these historical commits cannot read games that did not exist yet.
-const names = [...GAME_TYPES.filter(id => id !== 'wikipedia-race' && id !== 'sea-salt-paper'), 'deal-staged-payment', 'skyjo-final-turns'];
+const newer = ['wikipedia-race', 'sea-salt-paper', 'pompen-of-verzuipen'];
+const names = [...GAME_TYPES.filter(id => !newer.includes(id)), 'deal-staged-payment', 'skyjo-final-turns'];
 const room = (h: DurableHarness) => new GameDurableObject(h.ctx, h.env);
 async function read(target: GameDurableObject, token: string) {
   const response = await target.fetch(roomRequest('1234', 'state', token));
@@ -87,7 +88,7 @@ for (const name of names) {
 }
 
 for (const completed of [false, true]) {
-  test(`actual dispatcher rejects all 64 game collisions (${completed ? 'completed' : 'active'} owners), cold and warm`, async t => {
+  test(`actual dispatcher rejects every game collision (${completed ? 'completed' : 'active'} owners), cold and warm`, async t => {
     t.mock.method(Date, 'now', () => fixture('skyjo').now);
     for (const existing of GAME_TYPES) for (const incoming of GAME_TYPES) {
       const f = fixture(existing), state = structuredClone(f.state);

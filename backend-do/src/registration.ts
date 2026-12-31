@@ -11,6 +11,8 @@ import { Flip7Room } from './flip7/room.js';
 import { SkyjoRoom } from './skyjo/room.js';
 import { WikipediaRaceRoom } from './wikipediaRace/room.js';
 import { SeaSaltPaperRoom } from './seaSaltPaper/room.js';
+import { PompenRoom } from './pompenOfVerzuipen/room.js';
+import { checkedPompenSettings } from '../../shared/pompenOfVerzuipen.js';
 import { checkedSeaSettings } from '../../shared/seaSaltPaper.js';
 import { checkedWikiSettings } from '../../shared/wikipediaRace.js';
 import { checkedSettings as checkedJustOneSettings } from './justOne/engine.js';
@@ -39,6 +41,7 @@ interface Registration {
 
 /** Server-only. Never import factories, engines or secret banks into a browser manifest. */
 export const registrations = {
+  'pompen-of-verzuipen': { storageKey: 'pompen-of-verzuipen', create: (ctx, env) => new PompenRoom(ctx, env), preflight: settings => checkedPompenSettings(settings ?? {}) },
   'sea-salt-paper': { storageKey: 'sea-salt-paper', create: (ctx, env) => new SeaSaltPaperRoom(ctx, env), preflight: settings => checkedSeaSettings(settings ?? {}) },
   top10: { storageKey: 'state', create: (ctx, env) => new Top10Room(ctx, env), preflight: () => undefined },
   'just-one': { storageKey: 'just-one', create: (ctx, env) => new JustOneRoom(ctx, env), preflight: settings => checkedJustOneSettings(defaultJustOneSettings, settings ?? {}) },
@@ -52,7 +55,7 @@ export const registrations = {
 } satisfies Record<GameType, Registration>;
 
 /** Legacy ownership precedence, deliberately independent of homepage/shared-ID order. */
-export const ROOM_PRECEDENCE: readonly GameType[] = ['sea-salt-paper', 'wikipedia-race', 'skyjo', 'flip7', 'monopoly-deal', 'uno', 'wavelength', 'sounds-fishy', 'just-one', 'top10'];
+export const ROOM_PRECEDENCE: readonly GameType[] = ['pompen-of-verzuipen', 'sea-salt-paper', 'wikipedia-race', 'skyjo', 'flip7', 'monopoly-deal', 'uno', 'wavelength', 'sounds-fishy', 'just-one', 'top10'];
 
 export function createAdapters(ctx: DurableObjectState, env: Env): Record<GameType, RoomAdapter> {
   const rooms: Partial<Record<GameType, RoomAdapter>> = {};
