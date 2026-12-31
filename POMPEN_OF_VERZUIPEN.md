@@ -137,5 +137,6 @@ To roll back, revert the release commit on `main`, or roll back both the Pages a
 - A seat lives in one browser. Clearing its storage gives it up.
 - Automated checks use desktop Chromium and WebKit with phone, tablet and TV sized windows, not physical devices.
 - iPhones ignore the vibration cue.
+- The screens are designed for a phone held upright. Held sideways, you have to scroll to see the boats above your cards.
 
 To add another game, follow [adding a game](docs/adding-a-game.md).

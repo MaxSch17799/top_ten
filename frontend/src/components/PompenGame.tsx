@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, useSyncExternalStore, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { MAX_PLAYERS, MIN_PLAYERS, tableShape, type PompenAction, type PompenView } from '../../../shared/pompenOfVerzuipen';
 import { joinGame } from '../api';
@@ -21,6 +21,15 @@ function displayCapability(gameId: string) {
   const fromLink = new URLSearchParams(location.hash.slice(1)).get('token');
   try { if (fromLink) sessionStorage.setItem(key, fromLink); return fromLink ?? sessionStorage.getItem(key) ?? undefined; }
   catch { return fromLink ?? undefined; }
+}
+
+const onResize = (changed: () => void) => { window.addEventListener('resize', changed); return () => window.removeEventListener('resize', changed); };
+/**
+ * The compact table keeps boats and cards on screen together. It follows the height that is
+ * actually visible (browser bars take a large bite), and five or six boats need two rows.
+ */
+function useTight(boats: number) {
+  return useSyncExternalStore(onResize, () => innerHeight < 500 || (innerWidth < 640 && innerHeight < (boats > 4 ? 900 : 760)));
 }
 
 function Lobby({ s, gameId, act, busy, display, invite }: { s: PompenView; gameId: string; act: Act; busy: boolean; display: boolean; invite(): void }) {
@@ -67,6 +76,7 @@ export default function PompenGame({ gameId, display = false }: { gameId: string
   const [nickname, setNickname] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState(''), [invite, setInvite] = useState(false);
   const { send, retry } = useRoomCommand<PompenAction>({ gameId, token: display ? undefined : session?.playerToken, refresh: requestState, setBusy, setError });
   const { sound, toggle } = useFeedback(s);
+  const tight = useTight(s ? seated(s).length : 0);
   const act: Act = async (type, payload = {}) => s
     ? send({ id: crypto.randomUUID(), type, payload, generation: s.generation, round: s.round, turn: s.turn }) : false;
 
@@ -111,7 +121,7 @@ export default function PompenGame({ gameId, display = false }: { gameId: string
   const playing = !!me && !me.waiting && !display;
   const waitingFor = seated(s).filter(p => !p.drowned && !p.chosen && !p.auto).map(p => p.nickname);
 
-  return <main className={`pv pv-game ${display ? 'pv-display' : ''}`} data-phase={s.phase}>
+  return <main className={`pv pv-game ${display ? 'pv-display' : tight ? 'pv-tight' : ''}`} data-phase={s.phase}>
     <header className="pv-header">
       <span className="pv-brand">Pompen <i>of</i> verzuipen<small>{display ? `Join with room ${gameId}` : `Room ${gameId}`}</small></span>
       {s.phase !== 'LOBBY' && <span className="pv-progress"><b>Round {s.round}/{s.totalRounds}</b><small>Turn {s.turn}/{s.turnsInRound}</small></span>}

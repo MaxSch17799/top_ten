@@ -423,12 +423,15 @@ for (const [width, height] of [[1280, 720], [1920, 1080]]) {
   });
 }
 
-for (const [width, height] of [[320, 568], [375, 667], [390, 844], [412, 915], [768, 1024], [1280, 800]]) {
+// Includes what is really visible inside a phone browser: toolbars leave much less than the screen size.
+for (const [width, height] of [[320, 568], [360, 640], [390, 664], [360, 740], [375, 812], [390, 844], [412, 915], [768, 1024], [1280, 800]]) {
   for (const count of [3, 6]) {
     test(`${width}x${height}, ${count} players: every card and the play button are reachable`, async ({ browser, request }, info) => {
       const sessions = await create(request, count, MANUAL, ['Maximiliaan de Grote', ...names.slice(1)]);
       const client = await open(browser, sessions[1], width, height);
       try {
+        // A wide face, as on Android and Linux, so a layout that only fits narrow fonts fails everywhere.
+        await client.page.addStyleTag({ content: '.pv, .pv * { font-family: Verdana, sans-serif !important; }' });
         await noOverflow(client.page);
         await act(request, sessions[0], 'start');
         await expect(client.page.locator('.pv-pick')).toHaveCount(count === 6 ? 10 : 12);
@@ -444,7 +447,7 @@ for (const [width, height] of [[320, 568], [375, 667], [390, 844], [412, 915], [
         const hand = (await client.page.locator('.pv-hand').boundingBox())!;
         for (const boat of await client.page.locator('.pv-crew li').all()) {
           const box = (await boat.boundingBox())!;
-          if (height >= 667) expect(box.y + box.height, 'boat hidden behind the hand').toBeLessThanOrEqual(hand.y + 1);
+          if (height >= 640) expect(box.y + box.height, 'boat hidden behind the hand').toBeLessThanOrEqual(hand.y + 1);
         }
         for (const card of await client.page.locator('.pv-pick').all()) {
           const box = (await card.boundingBox())!;

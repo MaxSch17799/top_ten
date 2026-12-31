@@ -228,36 +228,37 @@
   .pv-weather-card strong { font-size: 1.05rem; }
   .pv-brand { font-size: 0.82rem; }
 }
-/* Short phones: the boats and the whole hand must be on screen together. */
-@media (max-height: 700px) and (max-width: 639px) {
-  .pv-game { gap: 6px; }
-  .pv-header { padding-top: 4px; }
-  .pv-tides { gap: 14px; }
-  .pv-tides > div { flex-direction: row; gap: 6px; }
-  .pv-tides small { max-width: 76px; text-align: left; line-height: 1.2; }
-  .pv-tides .pv-water-card { width: 44px; height: 52px; }
-  .pv-tides .pv-water-card strong { font-size: 1.25rem; }
-  .pv-tides .pv-water-card small { display: none; }
-  .pv-crew li { padding: 3px; }
-  .pv-tank { --boat: 22px; --sink: 5px; height: 34px; border-radius: 8px 8px 12px 12px; }
-  .pv-tank b { bottom: 0; font-size: 0.9rem; }
-  .pv-status { line-height: 1.2; }
-  .pv-status[data-idle] { display: none; }
-  .pv-hand { padding-top: 5px; }
-  .pv-prompt { margin-bottom: 2px !important; font-size: 0.85rem; }
-  .pv-cards { gap: 4px; padding-top: 4px; }
-  .pv .pv-pick { height: 54px; }
-  .pv-pick .pv-weather { width: 18px; }
-  .pv-pick .pv-weather-card strong { font-size: 1.05rem; }
-  .pv .pv-play { min-height: 46px; margin-top: 5px; }
-  .pv-hand-note { display: none; }
-}
 /* Wide screens: one row of cards and one row of boats leaves room for both. */
 @media (min-width: 640px) {
   .pv-crew, .pv-crew[data-count='4'] { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   .pv-cards, .pv-cards[data-count='10'] { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); max-width: 620px; }
   .pv .pv-pick { height: 76px; }
 }
+/* Little visible height (see useTight): the boats and the whole hand must be on screen together. */
+.pv-tight { gap: 6px; }
+.pv-tight .pv-header { padding-top: 4px; }
+.pv-tight .pv-tides { gap: 14px; }
+.pv-tight .pv-tides > div { flex-direction: row; gap: 6px; }
+.pv-tight .pv-tides small { max-width: 76px; text-align: left; line-height: 1.2; }
+.pv-tight .pv-tides .pv-water-card { width: 44px; height: 52px; }
+.pv-tight .pv-tides .pv-water-card strong { font-size: 1.25rem; }
+.pv-tight .pv-tides .pv-water-card small { display: none; }
+.pv-tight .pv-crew li { padding: 3px; }
+.pv-tight .pv-tank { --boat: 22px; --sink: 5px; height: 34px; height: clamp(28px, 5dvh, 34px); border-radius: 8px 8px 12px 12px; }
+.pv-tight .pv-tank b { bottom: 0; font-size: 0.9rem; }
+/* Status sits on the tank here, so it costs no extra line per row of boats. */
+.pv-tight .pv-crew li { position: relative; }
+.pv-tight .pv-status { position: absolute; top: 6px; left: 6px; max-width: calc(100% - 12px); overflow: hidden; padding: 0 4px; border-radius: 6px; background: rgba(5, 16, 28, 0.82); color: var(--pv-foam); font-size: 0.62rem; line-height: 1.35; }
+.pv-tight .pv-countdown { padding: 0 10px; font-size: 0.8rem; }
+.pv-tight .pv-status[data-idle] { display: none; }
+.pv-tight .pv-hand { padding-top: 5px; }
+.pv-tight .pv-prompt { margin-bottom: 2px !important; font-size: 0.85rem; }
+.pv-tight .pv-cards { gap: 4px; padding-top: 4px; }
+.pv.pv-tight .pv-pick { height: 54px; height: clamp(46px, 7.8dvh, 54px); }
+.pv-tight .pv-pick .pv-weather { width: 18px; }
+.pv-tight .pv-pick .pv-weather-card strong { font-size: 1.05rem; }
+.pv.pv-tight .pv-play { min-height: 46px; margin-top: 5px; }
+.pv-tight .pv-hand-note { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .pv *, .pv *::before { animation: none !important; transition: none !important; }
 }
